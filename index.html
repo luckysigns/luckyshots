@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Shots — Photography & Video</title>
+<meta name="description" content="Photography and video portfolio. Portland, Oregon.">
+<meta property="og:title" content="Lucky Shots — Photography & Video">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000;
+    --ink:#f4f4f5;
+    --ink-dim:#a1a1aa;
+    --ink-faint:#52525b;
+    --line:rgba(255,255,255,.12);
+    --accent:#fff;
+    --nav-h:62px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition-duration:.01ms!important}}
+  body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+
+  /* ============ NAV ============ */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 clamp(16px,4vw,32px);
+    background:rgba(0,0,0,.6);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+    border-bottom:1px solid var(--line);transition:transform .35s ease}
+  nav.hidden{transform:translateY(-100%)}
+  .brand{font-weight:600;font-size:1.05rem;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:8px}
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:#fff}
+  /* desktop filter row */
+  .filters{display:flex;gap:4px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.78rem}
+  .filters button,.filters a{background:none;border:none;color:var(--ink-dim);cursor:pointer;
+    padding:8px 13px;border-radius:8px;font:inherit;text-decoration:none;transition:color .2s,background .2s;white-space:nowrap}
+  .filters button:hover,.filters a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+  .filters button.active{color:#000;background:#fff}
+  .filters .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
+  /* hamburger */
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+  .burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* mobile drawer */
+  .drawer{position:fixed;top:var(--nav-h);left:0;right:0;z-index:99;
+    background:rgba(0,0,0,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--line);
+    display:flex;flex-direction:column;padding:8px 0;
+    transform:translateY(-120%);transition:transform .38s cubic-bezier(.4,0,.2,1);font-family:'JetBrains Mono',monospace}
+  .drawer.open{transform:translateY(0)}
+  .drawer button,.drawer a{background:none;border:none;color:var(--ink-dim);text-align:left;
+    font:inherit;font-size:.9rem;padding:14px clamp(16px,4vw,32px);cursor:pointer;text-decoration:none;transition:color .2s,background .2s}
+  .drawer button:hover,.drawer a:hover,.drawer button.active{color:var(--ink);background:rgba(255,255,255,.05)}
+  .drawer button.active{color:#fff}
+
+  @media(max-width:760px){
+    .filters{display:none}
+    .burger{display:flex}
+  }
+
+  /* ============ HERO ============ */
+  .hero{height:100vh;min-height:560px;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.78)}
+  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.3) 0%,transparent 30%,transparent 55%,rgba(0,0,0,.85) 100%)}
+  .hero-copy{position:relative;z-index:2;padding:clamp(24px,6vw,64px);max-width:760px}
+  .hero-copy h1{font-size:clamp(2.6rem,8vw,5.5rem);font-weight:700;line-height:.95;letter-spacing:-.03em;margin-bottom:14px}
+  .hero-copy p{font-size:clamp(1rem,2.2vw,1.25rem);color:var(--ink-dim);max-width:460px}
+  .scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;
+    font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--ink-dim);letter-spacing:.1em;
+    display:flex;flex-direction:column;align-items:center;gap:6px;animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+
+  /* ============ GALLERY ============ */
+  .gallery{display:flex;flex-direction:column}
+  /* each slide: full-bleed, one per row */
+  figure.shot{position:relative;width:100%;margin:0;background:#0a0a0a;overflow:hidden}
+  figure.shot img{width:100%;height:auto;object-fit:cover;
+    opacity:0;transform:scale(1.04);transition:opacity 1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  figure.shot img.loaded{opacity:1;transform:scale(1)}
+  /* caption overlay */
+  figcaption{position:absolute;left:0;bottom:0;padding:clamp(16px,4vw,40px);z-index:2;
+    pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;
+    text-shadow:0 2px 20px rgba(0,0,0,.6)}
+  figure.shot:hover figcaption{opacity:1;transform:translateY(0)}
+  figure.shot::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),transparent 35%);opacity:0;transition:opacity .5s;pointer-events:none}
+  figure.shot:hover::after{opacity:1}
+  figcaption .ttl{font-size:1.15rem;font-weight:600}
+  figcaption .meta{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ink-dim);margin-top:2px}
+  @media(hover:none){figcaption{opacity:1;transform:none}figure.shot::after{opacity:.7}}
+
+  /* category section labels between groups */
+  .cat-label{padding:clamp(40px,8vh,90px) clamp(16px,4vw,32px) clamp(20px,4vh,40px);scroll-margin-top:var(--nav-h)}
+  .cat-label .idx{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--ink-faint);display:block;margin-bottom:8px}
+  .cat-label h2{font-size:clamp(1.6rem,5vw,2.6rem);font-weight:600;letter-spacing:-.02em}
+  .cat-label p{color:var(--ink-dim);margin-top:8px;max-width:480px;font-size:.95rem}
+
+  /* hidden when filtered out */
+  .hide{display:none !important}
+
+  /* ============ VIDEO ============ */
+  .video-wrap{padding:0;background:#000}
+  .video-item{position:relative;width:100%;aspect-ratio:16/9;background:#0a0a0a;overflow:hidden}
+  .video-item iframe,.video-item video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  /* facade (click to load) so videos don't autoload and slow the page */
+  .video-facade{position:absolute;inset:0;cursor:pointer;z-index:2}
+  .video-facade img{width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:filter .3s,transform .6s}
+  .video-facade:hover img{filter:brightness(.5);transform:scale(1.03)}
+  .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;
+    background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .25s,background .25s}
+  .video-facade:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+  .play svg{width:26px;height:26px;margin-left:4px;fill:#000}
+  .vid-cap{position:absolute;left:0;bottom:0;padding:clamp(16px,4vw,36px);z-index:3;pointer-events:none;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+  .vid-cap .ttl{font-size:1.2rem;font-weight:600}
+  .vid-cap .meta{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ink-dim);margin-top:2px}
+
+  /* ============ CONTACT ============ */
+  #contact{scroll-margin-top:var(--nav-h);min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(48px,10vh,120px) clamp(20px,5vw,32px);border-top:1px solid var(--line)}
+  #contact h2{font-size:clamp(2rem,6vw,3.5rem);font-weight:700;letter-spacing:-.03em;margin-bottom:18px}
+  #contact p{color:var(--ink-dim);max-width:440px;margin-bottom:32px}
+  .mail{font-family:'JetBrains Mono',monospace;font-size:clamp(1rem,3vw,1.4rem);text-decoration:none;border-bottom:2px solid var(--line);padding-bottom:4px;transition:border-color .3s}
+  .mail:hover{border-color:#fff}
+  .socials{display:flex;gap:14px;margin-top:36px}
+  .soc{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--ink-dim);text-decoration:none;transition:transform .2s,color .2s,border-color .2s}
+  .soc:hover{transform:translateY(-3px);color:#fff;border-color:#fff}
+  .soc svg{width:20px;height:20px}
+
+  footer{text-align:center;padding:40px 20px;color:var(--ink-faint);font-family:'JetBrains Mono',monospace;font-size:.75rem;border-top:1px solid var(--line)}
+
+  /* ============ VIDEO PANEL (slides over everything) ============ */
+  .videolink{background:none;border:none;color:var(--ink-dim);cursor:pointer;padding:8px 13px;border-radius:8px;font:inherit;transition:color .2s,background .2s;white-space:nowrap}
+  .videolink:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+  .videolink.active{color:#000;background:#fff}
+
+  #videoPanel{position:fixed;inset:0;z-index:200;background:#000;
+    display:flex;flex-direction:column;
+    opacity:0;visibility:hidden;transform:translateY(24px);
+    transition:opacity .4s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility .4s;
+    overflow-y:auto;overscroll-behavior:contain}
+  #videoPanel.open{opacity:1;visibility:visible;transform:none}
+  body.panel-open{overflow:hidden}
+  .vp-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+    padding:clamp(20px,4vw,44px) clamp(16px,4vw,44px) clamp(14px,3vw,24px);
+    background:linear-gradient(to bottom,#000 62%,transparent)}
+  .vp-title{display:flex;flex-direction:column;gap:7px}
+  .vp-title .idx{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ink-faint);letter-spacing:.06em}
+  .vp-title h2{font-size:clamp(1.9rem,5vw,3.1rem);font-weight:700;letter-spacing:-.03em;line-height:1}
+  .vp-close{flex-shrink:0;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;display:grid;place-items:center;
+    transition:transform .25s,background .25s,border-color .25s}
+  .vp-close:hover{transform:rotate(90deg);background:rgba(255,255,255,.1);border-color:#fff}
+  .vp-close svg{width:20px;height:20px}
+  .vp-sub{padding:0 clamp(16px,4vw,44px);color:var(--ink-dim);max-width:520px;font-size:.98rem;margin-bottom:clamp(24px,4vw,44px)}
+  .vp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.5vw,18px);
+    padding:0 clamp(16px,4vw,44px) clamp(44px,9vh,100px)}
+  @media(max-width:720px){.vp-grid{grid-template-columns:1fr}}
+  .vp-grid .video-item{aspect-ratio:16/9;border-radius:12px;width:100%}
+  @media(prefers-reduced-motion:reduce){#videoPanel{transition:opacity .01ms,visibility .01ms;transform:none}.vp-close:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV  — collapses to hamburger drawer under 760px
+     ============================================================ -->
+<nav id="nav">
+  <a href="#top" class="brand"><span class="dot"></span>lucky shots</a>
+  <div class="filters" id="filters">
+    <button data-filter="all" class="active">all</button>
+    <button data-filter="portrait">portraits</button>
+    <button data-filter="landscape">landscape</button>
+    <button data-filter="event">events</button>
+    <button data-filter="realestate">real estate</button>
+    <span class="sep"></span>
+    <button class="videolink" data-openvideo>video</button>
+    <a href="#contact">contact</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="drawer" id="drawer">
+  <button data-filter="all" class="active">all photos</button>
+  <button data-filter="portrait">portraits</button>
+  <button data-filter="landscape">landscape</button>
+  <button data-filter="event">events</button>
+  <button data-filter="realestate">real estate</button>
+  <button data-openvideo>video</button>
+  <a href="#contact">contact</a>
+</div>
+
+<span id="top"></span>
+
+<!-- ============================================================
+     HERO  — replace src with your best wide shot
+     ============================================================ -->
+<header class="hero">
+  <!-- REPLACE: hero image. Use a wide, high-impact photo. -->
+  <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=2000&q=80"
+       alt="Featured photograph" fetchpriority="high">
+  <div class="hero-copy">
+    <h1>Lucky Shots</h1>
+    <p>Photography &amp; video from Portland, Oregon. Light, motion, and the moments in between.</p>
+  </div>
+  <div class="scrollcue">SCROLL<span>↓</span></div>
+</header>
+
+<!-- ============================================================
+     GALLERY
+     Each <figure class="shot" data-cat="..."> is one full-bleed row.
+     data-cat must match a filter button: portrait | landscape | event | realestate
+     
+     >>> HOW TO ADD YOUR OWN PHOTOS <<<
+     Replace the src/srcset URLs with your hosted image URLs.
+     If using Bunny / Cloudflare Images / Cloudinary, request sizes by
+     appending a width param, e.g.  yourcdn.com/photo.jpg?width=1600
+     The srcset lets the browser pick the right size per screen = fast loads.
+     Keep loading="lazy" so off-screen images don't download until needed.
+     ============================================================ -->
+<div class="gallery" id="gallery">
+
+  <div class="cat-label" data-cat="portrait">
+    <span class="idx">01 — portraits</span>
+    <h2>Portraits</h2>
+    <p>People, faces, and the stories they carry.</p>
+  </div>
+
+  <figure class="shot" data-cat="portrait">
+    <img loading="lazy"
+      src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=1600&q=80"
+      srcset="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=80 800w,
+              https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=1600&q=80 1600w,
+              https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=2400&q=80 2400w"
+      sizes="100vw" alt="Portrait">
+    <figcaption><div class="ttl">Golden Hour</div><div class="meta">Portland · 2024</div></figcaption>
+  </figure>
+
+  <figure class="shot" data-cat="portrait">
+    <img loading="lazy"
+      src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=1600&q=80"
+      srcset="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=800&q=80 800w,
+              https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=1600&q=80 1600w,
+              https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=2400&q=80 2400w"
+      sizes="100vw" alt="Portrait">
+    <figcaption><div class="ttl">Quiet</div><div class="meta">Studio · 2024</div></figcaption>
+  </figure>
+
+  <div class="cat-label" data-cat="landscape">
+    <span class="idx">02 — landscape</span>
+    <h2>Landscape</h2>
+    <p>The Pacific Northwest and wherever the road goes.</p>
+  </div>
+
+  <figure class="shot" data-cat="landscape">
+    <img loading="lazy"
+      src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&q=80"
+      srcset="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=80 800w,
+              https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&q=80 1600w,
+              https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=2400&q=80 2400w"
+      sizes="100vw" alt="Landscape">
+    <figcaption><div class="ttl">Mountain Light</div><div class="meta">Oregon · 2023</div></figcaption>
+  </figure>
+
+  <figure class="shot" data-cat="landscape">
+    <img loading="lazy"
+      src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&q=80"
+      srcset="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80 800w,
+              https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&q=80 1600w,
+              https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=2400&q=80 2400w"
+      sizes="100vw" alt="Landscape">
+    <figcaption><div class="ttl">Fog Line</div><div class="meta">Columbia Gorge · 2023</div></figcaption>
+  </figure>
+
+  <div class="cat-label" data-cat="event">
+    <span class="idx">03 — events</span>
+    <h2>Events</h2>
+    <p>Festivals, gatherings, and live energy.</p>
+  </div>
+
+  <figure class="shot" data-cat="event">
+    <img loading="lazy"
+      src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=80"
+      srcset="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80 800w,
+              https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=80 1600w,
+              https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=2400&q=80 2400w"
+      sizes="100vw" alt="Event">
+    <figcaption><div class="ttl">Crowd</div><div class="meta">Wasabi Fest · 2024</div></figcaption>
+  </figure>
+
+  <div class="cat-label" data-cat="realestate">
+    <span class="idx">04 — real estate</span>
+    <h2>Real Estate</h2>
+    <p>Listing media and architectural spaces — reVisual Media.</p>
+  </div>
+
+  <figure class="shot" data-cat="realestate">
+    <img loading="lazy"
+      src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80"
+      srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80 800w,
+              https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80 1600w,
+              https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2400&q=80 2400w"
+      sizes="100vw" alt="Interior">
+    <figcaption><div class="ttl">Modern Interior</div><div class="meta">Beaverton · 2024</div></figcaption>
+  </figure>
+
+  <figure class="shot" data-cat="realestate">
+    <img loading="lazy"
+      src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80"
+      srcset="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80 800w,
+              https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80 1600w,
+              https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=2400&q=80 2400w"
+      sizes="100vw" alt="Exterior">
+    <figcaption><div class="ttl">Curb Appeal</div><div class="meta">Portland · 2024</div></figcaption>
+  </figure>
+
+</div>
+
+<!-- ============================================================
+     VIDEO PANEL  — all YouTube. Slides over the whole page when
+     "video" is tapped in the menu; showcases video work on its own.
+     Videos are click-to-load (thumbnail first, player loads on click)
+     so opening the panel is instant.
+
+     >>> HOW TO ADD / CHANGE VIDEOS <<<
+     You don't edit any HTML here. Just edit the VIDEOS list down in
+     the <script> near the bottom of this file. For each video add:
+
+         { id:"YOUTUBE_ID", title:"...", meta:"..." }
+
+     The YouTube ID is the part after "v=" in the watch URL, e.g.
+     youtube.com/watch?v=hLowZaFzKBA  ->  id is  hLowZaFzKBA
+     Thumbnail and embed are generated automatically from the ID.
+     ============================================================ -->
+<div id="videoPanel" role="dialog" aria-modal="true" aria-label="Video work">
+  <div class="vp-head">
+    <div class="vp-title">
+      <span class="idx">SELECTED WORK</span>
+      <h2>Video</h2>
+    </div>
+    <button class="vp-close" id="vpClose" aria-label="Close video panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="vp-sub">Direction, cinematography, and edit. Click any frame to play.</p>
+  <div class="vp-grid" id="video-wrap">
+    <!-- video items are generated from the VIDEOS list in the script below -->
+  </div>
+</div>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section id="contact">
+  <h2>Let's work together</h2>
+  <p>Available for shoots, events, listings, and collaborations around Portland and beyond.</p>
+  <a href="mailto:hello@revisualmedia.com" class="mail">hello@revisualmedia.com</a>
+  <div class="socials">
+    <a href="https://www.instagram.com/luckyshot.ph" target="_blank" rel="noopener" class="soc" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.tiktok.com/@g.imlucky" target="_blank" rel="noopener" class="soc" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.1-2.82h-3.13v12.6a2.54 2.54 0 1 1-2.54-2.54c.27 0 .53.04.78.12V7.94a5.7 5.7 0 0 0-.78-.06A5.66 5.66 0 1 0 15.5 13.5V8.9a7.3 7.3 0 0 0 4.3 1.38V7.15a4.28 4.28 0 0 1-3.2-1.33z"/></svg></a>
+    <a href="https://www.youtube.com/@luckylivin" target="_blank" rel="noopener" class="soc" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.4-.43-5.02a2.6 2.6 0 0 0-1.83-1.84C19.12 4.7 12 4.7 12 4.7s-7.12 0-8.74.44A2.6 2.6 0 0 0 1.43 6.98 27.3 27.3 0 0 0 1 12a27.3 27.3 0 0 0 .43 5.02 2.6 2.6 0 0 0 1.83 1.84c1.62.44 8.74.44 8.74.44s7.12 0 8.74-.44a2.6 2.6 0 0 0 1.83-1.84C23 15.4 23 12 23 12zM9.75 15.5v-7l6 3.5z"/></svg></a>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Lucky Shots · Portland, Oregon</footer>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  /* ---- fade images in as they load ---- */
+  document.querySelectorAll('figure.shot img').forEach(img=>{
+    if(img.complete) img.classList.add('loaded');
+    else img.addEventListener('load',()=>img.classList.add('loaded'));
+  });
+
+  /* ---- category filtering ---- */
+  const items=[...document.querySelectorAll('[data-cat]')];
+  function applyFilter(cat){
+    items.forEach(el=>{
+      el.classList.toggle('hide', cat!=='all' && el.dataset.cat!==cat);
+    });
+    document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===cat));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('[data-filter]').forEach(btn=>{
+    btn.addEventListener('click',()=>{applyFilter(btn.dataset.filter);closeDrawer();});
+  });
+
+  /* ---- mobile drawer ---- */
+  const burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
+  function closeDrawer(){burger.classList.remove('open');drawer.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+  burger.addEventListener('click',()=>{
+    const open=drawer.classList.toggle('open');
+    burger.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open);
+  });
+  // close drawer when tapping any link or button inside it
+  drawer.querySelectorAll('a,button').forEach(el=>el.addEventListener('click',closeDrawer));
+
+  /* ---- hide nav on scroll down, show on scroll up ---- */
+  let lastY=0;const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>{
+    const y=window.scrollY;
+    if(y>lastY && y>300 && !drawer.classList.contains('open')) nav.classList.add('hidden');
+    else nav.classList.remove('hidden');
+    lastY=y;
+  },{passive:true});
+
+  /* ---- video panel: slide over / close ---- */
+  const panel=document.getElementById('videoPanel');
+  const vidBtns=document.querySelectorAll('[data-openvideo]');
+  function openVideo(){
+    panel.classList.add('open');
+    document.body.classList.add('panel-open');
+    vidBtns.forEach(b=>b.classList.add('active'));
+    panel.scrollTop=0;
+  }
+  function closeVideo(){
+    panel.classList.remove('open');
+    document.body.classList.remove('panel-open');
+    vidBtns.forEach(b=>b.classList.remove('active'));
+  }
+  vidBtns.forEach(b=>b.addEventListener('click',openVideo));
+  document.getElementById('vpClose').addEventListener('click',closeVideo);
+  // close on Escape
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closeVideo();});
+
+  /* ============================================================
+     YOUR VIDEOS  — edit this list, nothing else.
+     id    = YouTube video ID (the part after v= in the URL)
+     title = shown over the thumbnail
+     meta  = small label under the title
+     ============================================================ */
+  const VIDEOS=[
+    { id:"hLowZaFzKBA", title:"Wise Hearts Connect", meta:"Wellness · Documentary" },
+    // { id:"PASTE_ID_HERE", title:"Another Project", meta:"Category · 2025" },
+    // add as many as you like, one line each
+  ];
+
+  /* build the video facades (thumbnail + play button); player loads on click */
+  const vw=document.getElementById('video-wrap');
+  VIDEOS.forEach(v=>{
+    const item=document.createElement('div');
+    item.className='video-item';
+    const facade=document.createElement('div');
+    facade.className='video-facade';
+    facade.innerHTML=
+      '<img loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/maxresdefault.jpg" '+
+        'onerror="this.src=\'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg\'" alt="'+v.title+'">'+
+      '<div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>'+
+      '<div class="vid-cap"><div class="ttl">'+v.title+'</div><div class="meta">'+v.meta+'</div></div>';
+    facade.addEventListener('click',()=>{
+      const iframe=document.createElement('iframe');
+      iframe.src='https://www.youtube.com/embed/'+v.id+'?autoplay=1&rel=0';
+      iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen=true;
+      facade.replaceWith(iframe);
+    });
+    item.appendChild(facade);
+    vw.appendChild(item);
+  });
+</script>
+</body>
+</html>
