@@ -44,11 +44,21 @@
   .bar .kind{justify-self:end;display:flex;gap:.35em;font-size:.98rem;color:var(--faint)}
   .bar .kind a{color:var(--ink)}
   .bar a{transition:opacity .2s}
+  .ph-only{display:none}
+  @media (max-width:760px){.ph-only{display:inline}}
   .bar a:hover{opacity:.5}
-  @media (max-width:760px){.bar .mid{flex-direction:column;gap:0;font-size:.8rem;line-height:1.3;text-align:center}}
-  @media (max-width:520px){
-    .bar .name{font-size:1.05rem}
-    .bar .kind{font-size:.86rem}
+  /* phones: the header sits at the top of the page and scrolls away, so nothing covers the photos */
+  @media (max-width:760px){
+    :root{--bar:92px}
+    #photo,#video,#contact{scroll-margin-top:0}
+    .bar{position:absolute;height:var(--bar);padding:14px 18px 0;background:#f4f3ef;backdrop-filter:none;-webkit-backdrop-filter:none;
+      grid-template-columns:1fr auto;grid-template-rows:auto 1fr;grid-template-areas:"name kind" "mid mid";gap:0 12px;align-items:center}
+    .bar .name{grid-area:name;font-size:1.4rem;letter-spacing:-.035em;line-height:1}
+    .bar .kind{grid-area:kind;font-size:.86rem;gap:.4em}
+    .bar .mid{grid-area:mid;align-self:stretch;justify-content:space-between;gap:10px;font-size:.78rem;letter-spacing:.005em;color:var(--dim);
+      margin-top:12px;border-top:1px solid rgba(0,0,0,.08)}
+    .bar .mid a{display:inline-flex;align-items:center;gap:7px}
+    .bar .mid svg{width:13px;height:13px;opacity:.55;flex:none}
   }
 
   /* ============ PHOTO TILES: fill the whole screen under the bar.
@@ -87,7 +97,18 @@
     .tile:hover::after,.tile:hover .label{opacity:1;transform:none}
   }
   .tile:focus-visible::after,.tile:focus-visible .label{opacity:1;transform:none}
-  @media (hover:none){.tile::after{opacity:.8}.tile .label{opacity:1;transform:none}}
+  .tile .cue{position:absolute;z-index:2;left:50%;top:50%;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 18px;border-radius:100px;
+    font-size:.86rem;font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.86)}
+  .tile .cue svg{width:13px}
+  @media (hover:hover){.tile .cue{display:none}}
+  @media (hover:none){
+    .tile{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+    .tiles.scrolling .tile::after{opacity:.8}
+    .tiles.scrolling .tile .label{opacity:1;transform:none}
+    .tile.pressed .cue{opacity:1;transform:translate(-50%,-50%)}
+    .tile.pressed img{transform:scale(1.05)}
+    .tiles .tile.pressed .label,.tiles .tile.pressed::after{opacity:0}
+  }
 
   /* ============ VIDEOS: each one fills the whole screen, edge to edge ============ */
   .films{display:grid}
@@ -172,37 +193,57 @@
   .reach{justify-self:end;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 20px}
   .reach a{transition:opacity .2s}
   .reach a:hover{opacity:.55}
-  @media (max-width:640px){footer{grid-template-columns:1fr}.reach{justify-self:start;justify-content:flex-start}.copy{order:3}}
+  @media (max-width:640px){
+    .collab{padding-bottom:36px}
+    .status:empty{display:none}
+    footer{grid-template-columns:1fr;gap:22px;padding-top:28px;font-size:.95rem}
+    .others{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .others .lead{grid-column:1/-1;font-size:.85rem}
+    .others svg{display:none}
+    .others a{text-align:center;padding:11px 4px;font-size:.9rem}
+    .reach{justify-self:stretch;flex-direction:column;align-items:flex-start;gap:6px;padding-top:20px;border-top:1px solid var(--line)}
+    .copy{order:3}
+  }
 
-  /* ============ GALLERY OVERLAY ============ */
-  .scrim{position:fixed;inset:0;z-index:100;background:rgba(8,8,8,.76);
-    backdrop-filter:blur(10px) saturate(.6);-webkit-backdrop-filter:blur(10px) saturate(.6);opacity:0;transition:opacity .45s ease}
+  /* ============ GALLERY OVERLAY: the page blurs and dims, the photo floats on top, liquid-glass controls ============ */
+  .scrim{position:fixed;inset:0;z-index:100;background:rgba(14,14,18,.34);
+    backdrop-filter:blur(30px) saturate(1.5) brightness(.68);-webkit-backdrop-filter:blur(30px) saturate(1.5) brightness(.68);
+    opacity:0;transition:opacity .5s ease}
   .scrim.on{opacity:1}
-  .sheet{position:fixed;z-index:110;inset:clamp(0px,2.4vw,30px);border-radius:16px;overflow:hidden;
-    display:grid;grid-template-rows:auto minmax(0,1fr);background:#0e0e0e;color:#f3f2ee;box-shadow:0 40px 120px -30px rgba(0,0,0,.7)}
-  @media (max-width:700px){.sheet{inset:0;border-radius:0}}
+  .sheet{position:fixed;inset:0;z-index:110;color:#fff;
+    --gtop:max(86px,calc(env(safe-area-inset-top) + 76px));--gside:clamp(14px,7.5vw,120px);--gbot:max(40px,calc(env(safe-area-inset-bottom) + 28px));--gedge:clamp(12px,2vw,28px)}
   .sheet[hidden],.scrim[hidden]{display:none}
-  .g-head{display:flex;align-items:center;gap:16px;padding:16px 16px 14px 24px;padding-top:max(16px,env(safe-area-inset-top))}
-  .g-head h2{font-weight:500;font-size:clamp(1.2rem,2.2vw,1.6rem);letter-spacing:-.01em}
-  .g-count{margin-right:auto;font-size:.8rem;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
-  .g-close{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .2s,transform .35s var(--ease)}
-  .g-close:hover{background:rgba(255,255,255,.16);transform:rotate(90deg)}
+  .glass{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.08));
+    backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);
+    border:1px solid rgba(255,255,255,.24);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -1px 1px rgba(255,255,255,.1),0 12px 34px -10px rgba(0,0,0,.4);
+    transition:background .25s,transform .35s var(--ease),opacity .3s}
+  .glass:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px}
+  .glass:hover{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.14))}
+  .g-head,.g-nav{opacity:0;transition:opacity .4s ease}
+  .sheet.on .g-head,.sheet.on .g-nav{opacity:1;transition-delay:.18s}
+  .g-head{position:absolute;z-index:2;top:max(var(--gedge),env(safe-area-inset-top));left:var(--gedge);right:var(--gedge);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+  .g-head > *{pointer-events:auto}
+  .g-label{display:flex;align-items:baseline;gap:12px;padding:11px 20px 12px;border-radius:100px}
+  .g-label h2{font-weight:500;font-size:1.02rem;letter-spacing:-.01em}
+  .g-count{font-size:.8rem;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
+  .g-close{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+  .g-close:hover{transform:rotate(90deg)}
   .g-close svg{width:16px}
-  .g-track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;
-    padding-bottom:max(clamp(14px,2.4vw,28px),env(safe-area-inset-bottom));outline:none}
+  .g-track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:none}
   .g-track::-webkit-scrollbar{display:none}
-  .slide{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0 clamp(12px,6vw,90px);scroll-snap-align:center;scroll-snap-stop:always}
-  .slide img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;opacity:0;transform:scale(.985);transition:opacity .6s ease,transform .8s var(--ease)}
-  .slide img.in{opacity:1;transform:none}
-  .g-nav{position:absolute;z-index:2;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;display:grid;place-items:center;color:#fff;
-    background:rgba(255,255,255,.08);transition:background .2s,opacity .25s}
-  .g-nav:hover{background:rgba(255,255,255,.18)}
+  .slide{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;padding:var(--gtop) var(--gside) var(--gbot);scroll-snap-align:center;scroll-snap-stop:always;cursor:zoom-out}
+  .slide img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:14px;cursor:default;opacity:0;transition:opacity .6s ease;
+    box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 90px -24px rgba(0,0,0,.6)}
+  .slide img.in{opacity:1}
+  .g-nav{position:absolute;z-index:2;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;display:grid;place-items:center}
   .g-nav svg{width:18px}
-  .g-nav.prev{left:16px}
-  .g-nav.next{right:16px}
-  .g-nav:disabled{opacity:0;pointer-events:none}
+  .g-nav.prev{left:var(--gedge)}
+  .g-nav.next{right:var(--gedge)}
+  .sheet.on .g-nav:disabled{opacity:0;pointer-events:none}
   @media (hover:none){.g-nav{display:none}}
-  .fly{position:fixed;z-index:120;object-fit:cover;pointer-events:none;will-change:left,top,width,height}
+  .fly{position:fixed;z-index:120;object-fit:cover;pointer-events:none;will-change:left,top,width,height;box-shadow:0 40px 90px -24px rgba(0,0,0,.6)}
 
   /* gentle reveal as sections scroll in */
   .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s var(--ease)}
@@ -219,7 +260,7 @@
 
 <header class="bar">
   <a class="name" href="#top">Lucky</a>
-  <div class="mid"><a href="tel:+19714203236">971.420.3236</a><a href="mailto:contact@revisualmedia.com">contact@revisualmedia.com</a></div>
+  <div class="mid"><a href="tel:+19714203236"><svg class="ph-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>971.420.3236</a><a href="mailto:contact@revisualmedia.com"><svg class="ph-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>contact@revisualmedia.com</a></div>
   <nav class="kind" aria-label="Sections"><a href="#photo">Photo</a><span aria-hidden="true">+</span><a href="#video">Video</a></nav>
 </header>
 
@@ -292,14 +333,13 @@
 <!-- gallery overlay (one, reused by every tile) -->
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="gTitle" hidden>
-  <div class="g-head">
-    <h2 id="gTitle"></h2>
-    <span class="g-count" id="gCount" aria-live="polite"></span>
-    <button class="g-close" id="gClose" type="button" aria-label="Close gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  </div>
   <div class="g-track" id="gTrack" tabindex="0" aria-label="Photos"></div>
-  <button class="g-nav prev" id="gPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button class="g-nav next" id="gNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="g-head">
+    <div class="g-label glass"><h2 id="gTitle"></h2><span class="g-count" id="gCount" aria-live="polite"></span></div>
+    <button class="g-close glass" id="gClose" type="button" aria-label="Close gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <button class="g-nav glass prev" id="gPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="g-nav glass next" id="gNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 
 <script>
@@ -312,14 +352,14 @@
    The FIRST photo in each list is the tile's cover.
    ===================================================================== */
 const GALLERIES = [
-  { title:'Events', photos:['photos/events/quinceanera-20.jpg','photos/events/quinceanera-36.jpg','photos/events/quinceanera-91.jpg','photos/events/quinceanera-51.jpg','photos/events/quinceanera-59.jpg','photos/events/barn-sound-bath-event.jpg'] },
-  { title:'Weddings', photos:['photos/weddings/wedding-74.jpg','photos/weddings/wedding-214.jpg','photos/weddings/wedding-82.jpg','photos/weddings/wedding-86.jpg','photos/weddings/wedding-2.jpg'] },
-  { title:'Concerts', photos:['photos/concerts/folk-forage-85.jpg','photos/concerts/banana-pitch8-12-24-37.jpg','photos/concerts/folk-forage-211.jpg','photos/concerts/4-6-24-100.jpg','photos/concerts/4-6-24-32.jpg','photos/concerts/folk-forage-297.jpg'] },
-  { title:'Portraits', photos:['photos/portraits/alex-headshots-8-13-24-9.jpg','photos/portraits/joe-headshots-14.jpg','photos/portraits/muhammed-bah-6.jpg','photos/portraits/trevor-pt-photoshoot-45.jpg','photos/portraits/newborn-aviv-2.jpg','photos/portraits/ljs01231-edit.jpg'] },
-  { title:'Product & Food', photos:['photos/product-food/ljs05093-edit-3.jpg','photos/product-food/img-9853-20.jpg','photos/product-food/img-5578-2-edited.jpg','photos/product-food/img-9847-17.jpg','photos/product-food/ljs04346-edit-edit-1.jpg','photos/product-food/ljs05017-18.jpg'] },
-  { title:'Fashion & Brands', photos:['photos/fashion-brands/ljs09351-17.jpg','photos/fashion-brands/ljs08287-27.jpg','photos/fashion-brands/dsc06659-1.jpg','photos/fashion-brands/dsc08808-114.jpg','photos/fashion-brands/dsc09208-3.jpg','photos/fashion-brands/dsc06223-29.jpg'] },
-  { title:'Real Estate', photos:['photos/real-estate/dsc08025-copy.jpg','photos/real-estate/dsc04539.jpg','photos/real-estate/dsc07642-edited.jpg','photos/real-estate/dsc04647.jpg','photos/real-estate/dsc07452.jpg','photos/real-estate/dsc07713.jpg'] },
-  { title:'Personal Favourites', photos:['photos/favourites/1.jpg','photos/favourites/dsc01780-184.jpg','photos/favourites/4.jpg','photos/favourites/ljs09687-23.jpg','photos/favourites/644d1612-48d6-4e70-b354-7abdad0478e4.jpg','photos/favourites/61d9770a-2b19-4a49-ac07-2fa361d6f5c3.jpg'] },
+  { title:'Weddings', photos:['photos/weddings/wedding-74.jpg','photos/weddings/wedding-214.jpg','photos/weddings/quinceanera-20.jpg','photos/weddings/wedding-82.jpg','photos/weddings/quinceanera-36.jpg','photos/weddings/wedding-86.jpg','photos/weddings/quinceanera-59.jpg','photos/weddings/wedding-2.jpg','photos/weddings/quinceanera-51.jpg','photos/weddings/quinceanera-62.jpg','photos/weddings/quinceanera-91.jpg','photos/weddings/quinceanera-78.jpg'] },
+  { title:'Events', photos:['photos/events/folk-forage-100.jpg','photos/events/folk-forage-271.jpg','photos/events/folk-forage-205.jpg','photos/events/folk-forage-95.jpg','photos/events/folk-forage-294.jpg','photos/events/folk-forage-297.jpg'] },
+  { title:'Concerts', photos:['photos/concerts/folk-forage-84.jpg','photos/concerts/4-6-24-100.jpg','photos/concerts/folk-forage-211.jpg','photos/concerts/banana-pitch-37.jpg','photos/concerts/folk-forage-223.jpg','photos/concerts/4-6-24-32.jpg','photos/concerts/ljs09771-29.jpg','photos/concerts/folk-forage-71.jpg','photos/concerts/banana-pitch-94.jpg','photos/concerts/folk-forage-54.jpg','photos/concerts/folk-forage-72.jpg','photos/concerts/banana-pitch-128.jpg'] },
+  { title:'Portraits', photos:['photos/portraits/alex-headshots-8-13-24-9.jpg','photos/portraits/joe-headshots-14.jpg','photos/portraits/muhammed-bah-6.jpg','photos/portraits/trevor-pt-photoshoot-45.jpg','photos/portraits/ljs01231-edit.jpg','photos/portraits/ljs04680-8.jpg','photos/portraits/muhammed-bah-10.jpg','photos/portraits/ljs05438-1.jpg','photos/portraits/ljs07779-125.jpg','photos/portraits/newborn-aviv-2.jpg','photos/portraits/muhammed-bah-20.jpg','photos/portraits/joe-headshots-37.jpg','photos/portraits/ljs01290.jpg','photos/portraits/ljs09637-5.jpg','photos/portraits/newborn-aviv-40.jpg','photos/portraits/ljs01225.jpg','photos/portraits/newborn-aviv-65.jpg','photos/portraits/newborn-aviv-4.jpg'] },
+  { title:'Product & Food', photos:['photos/product-food/ljs05093-edit-3.jpg','photos/product-food/img-5578-2-edited.jpg','photos/product-food/ljs04346-edit-edit-1.jpg','photos/product-food/ljs05017-18.jpg','photos/product-food/img-9847-17.jpg','photos/product-food/img-9853-20.jpg','photos/product-food/ljs04317-edit-1.jpg','photos/product-food/ljs03934-edit-1.jpg','photos/product-food/img-9855-21.jpg','photos/product-food/ljs05102-edit-2.jpg','photos/product-food/img-9231-3.jpg','photos/product-food/ljs04263-1.jpg','photos/product-food/ljs04998-11.jpg','photos/product-food/ljs04051-edit.jpg','photos/product-food/ljs05084-edit-1.jpg','photos/product-food/photobook-8.jpg','photos/product-food/photobook2-0-2.jpg'] },
+  { title:'Fashion & Brands', photos:['photos/fashion-brands/ljs09351-17.jpg','photos/fashion-brands/ljs08287-27.jpg','photos/fashion-brands/dsc06659-1.jpg','photos/fashion-brands/dsc08808-114.jpg','photos/fashion-brands/dsc09208-3.jpg','photos/fashion-brands/dsc06223-29.jpg','photos/fashion-brands/dsc06629-141.jpg','photos/fashion-brands/ljs08293-24.jpg','photos/fashion-brands/dsc06081-23.jpg','photos/fashion-brands/ljs09325-9.jpg','photos/fashion-brands/dsc09083-196.jpg','photos/fashion-brands/dsc06098-39.jpg','photos/fashion-brands/dsc08825-123.jpg','photos/fashion-brands/dsc08028-64.jpg'] },
+  { title:'Real Estate', photos:['photos/real-estate/dsc08025-copy.jpg','photos/real-estate/dsc04539.jpg','photos/real-estate/dsc07642-edited.jpg','photos/real-estate/dsc04647.jpg','photos/real-estate/dsc07452.jpg','photos/real-estate/dsc07713.jpg','photos/real-estate/dsc07956.jpg','photos/real-estate/dsc07314.jpg','photos/real-estate/dsc07319.jpg','photos/real-estate/dsc07342.jpg','photos/real-estate/real-estate-test-12.jpg'] },
+  { title:'Personal Favourites', photos:['photos/favourites/1.jpg','photos/favourites/dsc01780-184.jpg','photos/favourites/4.jpg','photos/favourites/ljs09687-23.jpg','photos/favourites/644d1612-48d6-4e70-b354-7abdad0478e4.jpg','photos/favourites/ljs05234.jpg','photos/favourites/ljs07523-31.jpg','photos/favourites/61d9770a-2b19-4a49-ac07-2fa361d6f5c3.jpg','photos/favourites/ljs07034-2.jpg','photos/favourites/ljs09660-30.jpg','photos/favourites/dsc07887-22.jpg','photos/favourites/dsc01005-91.jpg','photos/favourites/dsc08226-115.jpg','photos/favourites/e88b16e5-5f49-4e9d-8a40-b90ed72da0d3.jpg','photos/favourites/e98d803f-a431-4351-be2b-cb27d2829d3e.jpg','photos/favourites/turtle-24x36-2-1.jpg','photos/favourites/dsc05892-1.jpg','photos/favourites/ljs06743-5.jpg','photos/favourites/ljs09924-23.jpg'] },
 ];
 
 /* Videos. youtube: the id from a YouTube link (youtube.com/watch?v=THIS_PART).
@@ -367,10 +407,38 @@ GALLERIES.forEach((g, i) => {
   label.innerHTML = `<b></b><small>${g.photos.length} photos ↗</small>`;
   label.querySelector('b').textContent = g.title;
   b.append(label);
+  const cue = document.createElement('span');
+  cue.className = 'cue glass'; cue.setAttribute('aria-hidden', 'true');
+  cue.innerHTML = 'Open gallery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+  b.append(cue);
   b.addEventListener('click', () => openGallery(i, b));
   b.addEventListener('pointerenter', () => g.photos.slice(0, 2).forEach(p => { new Image().src = big(p, 1500); }), { once: true });
   tilesEl.append(b);
 });
+
+/* ---------- phones: titles only while scrolling; holding a tile shows "Open gallery" ---------- */
+const touchUI = matchMedia('(hover: none)');
+let scrollT = 0, pressT = 0, pressed = null, sx = 0, sy = 0;
+function unpress() { clearTimeout(pressT); if (pressed) pressed.classList.remove('pressed'); pressed = null; }
+addEventListener('scroll', () => {
+  if (!touchUI.matches || cur) return;
+  unpress();
+  tilesEl.classList.add('scrolling');
+  clearTimeout(scrollT);
+  scrollT = setTimeout(() => tilesEl.classList.remove('scrolling'), 900);
+}, { passive: true });
+tilesEl.addEventListener('touchstart', e => {
+  const t = e.target.closest('.tile');
+  if (!t || e.touches.length > 1) return;
+  sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  unpress();
+  pressT = setTimeout(() => { pressed = t; t.classList.add('pressed'); }, 120);
+}, { passive: true });
+tilesEl.addEventListener('touchmove', e => {
+  if (Math.hypot(e.touches[0].clientX - sx, e.touches[0].clientY - sy) > 8) unpress();
+}, { passive: true });
+tilesEl.addEventListener('touchend', () => { clearTimeout(pressT); setTimeout(unpress, 500); }, { passive: true });
+tilesEl.addEventListener('touchcancel', unpress, { passive: true });
 
 /* ---------- films ---------- */
 const filmsEl = $('#video');
@@ -425,12 +493,13 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.reveal').forEach(el => el.classList.add('seen'));
 }
 
-/* ---------- gallery: the tile grows into the overlay ---------- */
+/* ---------- gallery: the tile's photo flies out and floats over the blurred page ---------- */
 const sheet = $('#sheet'), scrim = $('#scrim'), track = $('#gTrack');
 const countEl = $('#gCount'), titleEl = $('#gTitle');
 const prevB = $('#gPrev'), nextB = $('#gNext'), closeB = $('#gClose');
 let cur = null;
 const EASE = 'cubic-bezier(.2,.8,.2,1)';
+const RADIUS = '14px';
 const box = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
 
 function lock(on) {
@@ -444,7 +513,14 @@ function makeFly(src) {
   document.body.append(f);
   return f;
 }
-function sheetRadius() { return getComputedStyle(sheet).borderTopLeftRadius || '0px'; }
+/* where a photo of this shape sits inside a slide */
+function fitRect(ratio) {
+  const s = track.firstElementChild, r = s.getBoundingClientRect(), cs = getComputedStyle(s);
+  const pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+  const W = r.width - pl - pr, H = r.height - pt - pb;
+  const w = Math.min(W, H * ratio), h = w / ratio;
+  return { left: r.left + pl + (W - w) / 2, top: r.top + pt + (H - h) / 2, width: w, height: h };
+}
 
 function openGallery(i, tile) {
   if (cur) return;
@@ -457,7 +533,7 @@ function openGallery(i, tile) {
     s.className = 'slide';
     s.setAttribute('role', 'group');
     s.setAttribute('aria-label', `${n + 1} of ${g.photos.length}`);
-    const im = picture(big, p, 1500, [900, 1500, 2200], '90vw', `${g.title} ${n + 1}`);
+    const im = picture(big, p, 1500, [900, 1500, 2200], '86vw', `${g.title} ${n + 1}`);
     if (n > 1) im.loading = 'lazy';
     s.append(im);
     track.append(s);
@@ -465,21 +541,29 @@ function openGallery(i, tile) {
   lock(true);
   scrim.hidden = false; sheet.hidden = false;
   track.scrollLeft = 0; update();
-  requestAnimationFrame(() => scrim.classList.add('on'));
+  requestAnimationFrame(() => { scrim.classList.add('on'); sheet.classList.add('on'); });
 
   if (reduce.matches || !sheet.animate) { closeB.focus({ preventScroll: true }); return; }
 
   const tImg = tile.querySelector('img');
-  const from = tile.getBoundingClientRect(), to = sheet.getBoundingClientRect();
+  const first = track.firstElementChild.querySelector('img');
+  const ratio = tImg.naturalWidth && tImg.naturalHeight ? tImg.naturalWidth / tImg.naturalHeight : 1.5;
+  const from = tile.getBoundingClientRect(), to = fitRect(ratio);
   const fly = makeFly(tImg.currentSrc || tImg.src);
   tile.style.visibility = 'hidden';
-  sheet.style.opacity = '0';
+  first.style.visibility = 'hidden';
   fly.animate([
-    { ...box(from), borderRadius: getComputedStyle(tile).borderTopLeftRadius, filter: 'brightness(1)' },
-    { ...box(to), borderRadius: sheetRadius(), filter: 'brightness(.3)' }
-  ], { duration: 640, easing: EASE, fill: 'forwards' }).onfinish = () => {
-    sheet.style.opacity = '';
-    fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-out', fill: 'forwards' }).onfinish = () => fly.remove();
+    { ...box(from), borderRadius: getComputedStyle(tile).borderTopLeftRadius },
+    { ...box(to), borderRadius: RADIUS }
+  ], { duration: 620, easing: EASE, fill: 'forwards' }).onfinish = () => {
+    first.style.visibility = '';
+    let shown = false;
+    const reveal = () => {
+      if (shown) return; shown = true;
+      fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-out', fill: 'forwards' }).onfinish = () => fly.remove();
+    };
+    if (first.complete && first.naturalWidth) reveal();
+    else { first.addEventListener('load', reveal, { once: true }); setTimeout(reveal, 2500); }
     closeB.focus({ preventScroll: true });
   };
 }
@@ -490,27 +574,28 @@ function closeGallery() {
   const tile = cur.tile;
   const done = () => {
     sheet.hidden = true; scrim.hidden = true;
-    sheet.style.opacity = '';
     tile.style.visibility = '';
     track.innerHTML = '';
     lock(false);
     cur = null;
     tile.focus({ preventScroll: true });
   };
-  scrim.classList.remove('on');
+  scrim.classList.remove('on'); sheet.classList.remove('on');
+  document.querySelectorAll('.fly').forEach(f => f.remove());
   if (reduce.matches || !sheet.animate) { setTimeout(done, 10); return; }
 
   const tImg = tile.querySelector('img');
-  const from = sheet.getBoundingClientRect(), to = tile.getBoundingClientRect();
-  const r = sheetRadius();
-  const fly = makeFly(tImg.currentSrc || tImg.src);
-  const start = { ...box(from), borderRadius: r, filter: 'brightness(.3)' };
-  fly.animate([{ ...start, opacity: 0 }, { ...start, opacity: 1 }], { duration: 200, easing: 'ease-out', fill: 'forwards' }).onfinish = () => {
-    sheet.style.opacity = '0';
-    fly.animate([
-      { ...start, opacity: 1 },
-      { ...box(to), borderRadius: '0px', filter: 'brightness(1)', opacity: 1 }
-    ], { duration: 560, easing: EASE, fill: 'forwards' }).onfinish = () => { fly.remove(); done(); };
+  const im = track.children[cur.idx] && track.children[cur.idx].querySelector('img');
+  const ok = im && im.complete && im.naturalWidth;
+  const from = ok ? im.getBoundingClientRect() : fitRect(tImg.naturalWidth ? tImg.naturalWidth / tImg.naturalHeight : 1.5);
+  const fly = makeFly(ok ? (im.currentSrc || im.src) : (tImg.currentSrc || tImg.src));
+  if (im) im.style.visibility = 'hidden';
+  fly.animate([
+    { ...box(from), borderRadius: RADIUS },
+    { ...box(tile.getBoundingClientRect()), borderRadius: '0px' }
+  ], { duration: 560, easing: EASE, fill: 'forwards' }).onfinish = () => {
+    tile.style.visibility = '';
+    fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out', fill: 'forwards' }).onfinish = () => { fly.remove(); done(); };
   };
 }
 
