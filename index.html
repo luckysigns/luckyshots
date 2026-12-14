@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
   :root{
@@ -22,7 +22,6 @@
     --gap:10px; --pad:clamp(12px,2.6vw,32px); --bar:58px; --r:10px;
     --ease:cubic-bezier(.2,.8,.2,1);
     --sans:'Inter Tight',system-ui,-apple-system,'Helvetica Neue',sans-serif;
-    --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -40,23 +39,36 @@
     display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:0 var(--pad);
     background:rgba(244,243,239,.84);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
   .bar .name{justify-self:start;font-weight:600;font-size:1.2rem;letter-spacing:-.02em}
-  .bar .phone{font-size:.98rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .bar .mid{display:flex;align-items:center;gap:22px;font-size:.98rem;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
   .bar .kind{justify-self:end;display:flex;gap:.35em;font-size:.98rem;color:var(--faint)}
   .bar .kind a{color:var(--ink)}
   .bar a{transition:opacity .2s}
   .bar a:hover{opacity:.5}
+  @media (max-width:760px){.bar .mid{flex-direction:column;gap:0;font-size:.8rem;line-height:1.3;text-align:center}}
   @media (max-width:520px){
     .bar .name{font-size:1.05rem}
-    .bar .phone,.bar .kind{font-size:.86rem}
+    .bar .kind{font-size:.86rem}
   }
 
-  /* ============ PHOTO TILES: 4 across, 2 down (2 across on phones) ============ */
-  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);padding:calc(var(--bar) + 4px) var(--pad) 0}
-  @media (max-width:820px){.tiles{grid-template-columns:repeat(2,1fr)}}
-  .tile{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:#e3e1da;text-align:left;isolation:isolate;
-    transition:transform .6s var(--ease),opacity .45s ease,filter .45s ease,box-shadow .6s var(--ease);
-    animation:rise .9s var(--ease) backwards;animation-delay:calc(var(--i,0) * 70ms + 80ms)}
-  @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}}
+  /* ============ PHOTO TILES: fill the whole screen under the bar.
+     4 across x 2 down (2 across x 4 down on phones), no gaps. ============ */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);
+    height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));min-height:420px;margin-top:var(--bar)}
+  @media (max-width:820px){.tiles{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);min-height:560px}}
+  /* each tile grows toward the middle of the screen, so edge tiles never spill off it */
+  @media (min-width:821px){
+    .tile:nth-child(4n+1){--ox:0%} .tile:nth-child(4n){--ox:100%}
+    .tile:nth-child(-n+4){--oy:0%} .tile:nth-child(n+5){--oy:100%}
+  }
+  @media (max-width:820px){
+    .tile:nth-child(odd){--ox:0%} .tile:nth-child(even){--ox:100%}
+    .tile:nth-child(-n+2){--oy:0%} .tile:nth-child(n+7){--oy:100%}
+  }
+  .tile{position:relative;display:block;width:100%;height:100%;min-height:0;overflow:hidden;background:#1a1a1a;text-align:left;isolation:isolate;
+    transform-origin:var(--ox,50%) var(--oy,50%);border-radius:0;
+    transition:transform .6s var(--ease),opacity .45s ease,filter .45s ease,box-shadow .6s var(--ease),border-radius .6s var(--ease),z-index 0s linear .6s;
+    animation:rise 1s ease backwards;animation-delay:calc(var(--i,0) * 70ms + 60ms)}
+  @keyframes rise{from{opacity:0}}
   .tile img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease,transform 1.2s var(--ease)}
   .tile img.in{opacity:1}
   .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.62));opacity:0;transition:opacity .45s ease}
@@ -65,20 +77,20 @@
     opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .6s var(--ease)}
   .tile .label b{font-weight:500;font-size:clamp(1rem,1.7vw,1.45rem);letter-spacing:-.01em;line-height:1.1}
   .tile .label small{font-size:.72rem;letter-spacing:.06em;opacity:.85;white-space:nowrap}
+  /* hover: the tile grows out over the photos around it */
   @media (hover:hover){
-    .tiles:has(.tile:hover) .tile:not(:hover){opacity:.5;filter:saturate(.5)}
-    .tile:hover{transform:scale(1.035);box-shadow:0 30px 60px -28px rgba(0,0,0,.55);z-index:2}
-    .tile:hover img{transform:scale(1.09)}
+    .tiles:has(.tile:hover) .tile:not(:hover){filter:brightness(.55) saturate(.6)}
+    .tile:hover{transform:scale(1.32);z-index:5;border-radius:8px;box-shadow:0 40px 100px -20px rgba(0,0,0,.75);
+      transition:transform .6s var(--ease),opacity .45s ease,filter .45s ease,box-shadow .6s var(--ease),border-radius .6s var(--ease),z-index 0s}
+    .tile:hover img{transform:scale(1.03)}
     .tile:hover::after,.tile:hover .label{opacity:1;transform:none}
   }
   .tile:focus-visible::after,.tile:focus-visible .label{opacity:1;transform:none}
   @media (hover:none){.tile::after{opacity:.8}.tile .label{opacity:1;transform:none}}
 
-  /* ============ VIDEOS: single cinematic tiles, edge to edge ============ */
-  .films{display:grid;gap:var(--gap);margin-top:var(--gap)}
-  .film{position:relative;width:100%;aspect-ratio:21/9;max-height:88vh;overflow:hidden;background:#0b0b0b;color:#fff}
-  @media (max-width:1000px){.film{aspect-ratio:16/9}}
-  @media (max-width:600px){.film{aspect-ratio:4/5}}
+  /* ============ VIDEOS: each one fills the whole screen, edge to edge ============ */
+  .films{display:grid}
+  .film{position:relative;width:100%;height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));min-height:380px;overflow:hidden;background:#0b0b0b;color:#fff}
   .film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);opacity:0;transition:opacity 1.2s ease}
   .film .poster.in{opacity:1}
   .film.live img.poster{animation:drift 26s ease-in-out infinite alternate}
@@ -93,7 +105,7 @@
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .45s var(--ease),background .3s}
   .film .play svg{width:24px;margin-left:4px}
   .film:hover .play{transform:scale(1.08);background:rgba(255,255,255,.26)}
-  .film.playing{aspect-ratio:16/9;max-height:none}
+  @media (max-aspect-ratio:1/1){.film.playing{height:auto;min-height:0;aspect-ratio:16/9}}
   .film.playing::after{display:none}
   .film iframe{position:absolute;inset:0;z-index:3;width:100%;height:100%;border:0}
 
@@ -115,50 +127,59 @@
   .proj .more i{font-style:normal;transition:transform .3s var(--ease)}
   .proj a:hover .more i{transform:translateX(4px)}
 
-  /* ============ WANT TO COLLABORATE + FORM ============ */
-  .collab{padding:clamp(90px,12vw,170px) var(--pad) clamp(70px,9vw,120px);text-align:center}
-  .collab h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.7rem,7.6vw,6.2rem);line-height:1;letter-spacing:-.01em}
-  .collab h2 em{font-style:italic}
-  .down{display:grid;place-items:center;width:56px;height:56px;margin:30px auto 44px;border-radius:50%;border:1px solid var(--line);animation:bob 2.2s ease-in-out infinite}
-  .down svg{width:20px}
-  @keyframes bob{50%{transform:translateY(9px)}}
-  form{max-width:760px;margin:0 auto;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:28px 30px}
-  @media (max-width:640px){form{grid-template-columns:1fr;gap:24px}}
-  .f{display:flex;flex-direction:column;gap:4px}
-  .f.full,fieldset,.send{grid-column:1/-1}
-  .f label,legend{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-  .f input,.f textarea{font:inherit;font-size:1.06rem;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);
-    border-radius:0;padding:8px 0 10px;outline:none;transition:border-color .25s;-webkit-appearance:none;appearance:none}
-  .f input:focus,.f textarea:focus{border-color:var(--ink)}
-  .f textarea{resize:vertical;min-height:120px}
-  fieldset{border:0}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .chip{position:relative}
-  .chip input{position:absolute;opacity:0;pointer-events:none}
-  .chip span{display:inline-block;padding:9px 17px;border:1px solid var(--line);border-radius:100px;font-size:.92rem;cursor:pointer;
-    transition:background .2s,color .2s,border-color .2s}
-  .chip span:hover{border-color:var(--ink)}
-  .chip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
-  .send{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-  .send button{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:100px;background:var(--ink);color:var(--bg);font-weight:500;
-    transition:transform .3s var(--ease),opacity .2s}
-  .send button:hover{transform:translateY(-2px)}
-  .send button svg{width:16px}
-  .status{font-size:.88rem;color:var(--dim);max-width:46ch}
+  /* ============ WANT TO COLLABORATE: a plain paper form on white ============ */
+  .collab{background:#fff;padding:clamp(70px,10vw,130px) var(--pad) clamp(60px,8vw,100px)}
+  .paper{max-width:880px;margin:0 auto}
+  .paper h2{font-size:clamp(1.45rem,2.4vw,1.9rem);font-weight:500;letter-spacing:-.015em;line-height:1.2}
+  .paper .intro{margin-top:6px;color:var(--dim);font-size:1rem}
+  .paper form{margin-top:clamp(26px,4vw,40px);border-top:1px solid var(--ink)}
+  .row{display:grid;grid-template-columns:250px 1fr;align-items:baseline;gap:6px 20px;padding:15px 0;border-bottom:1px solid var(--line);transition:border-color .25s}
+  .row:focus-within{border-bottom-color:var(--ink)}
+  .row .lbl{font-size:1rem;color:var(--ink)}
+  .row .n{display:inline-block;width:2.3em;color:var(--faint);font-size:.82rem;font-variant-numeric:tabular-nums;transition:color .25s}
+  .row:focus-within .n{color:var(--ink)}
+  .row .opt{margin-left:6px;color:var(--faint);font-size:.86rem}
+  .row input:not([type=checkbox]),.row textarea{width:100%;font:inherit;font-size:1.04rem;color:var(--ink);background:transparent;border:0;border-radius:0;outline:none;padding:0;
+    -webkit-appearance:none;appearance:none}
+  .row textarea{--lh:1.7em;line-height:var(--lh);min-height:calc(var(--lh) * 5);resize:vertical;padding-top:2px;
+    background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--lh) - 1px),var(--line) calc(var(--lh) - 1px),var(--line) var(--lh));
+    background-attachment:local;background-position:0 2px}
+  .row ::placeholder{color:#c4c2bb}
+  .checks{display:flex;flex-wrap:wrap;gap:10px 26px}
+  .checks label{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:1rem}
+  .checks input{-webkit-appearance:none;appearance:none;width:17px;height:17px;margin:0;border:1px solid var(--ink);border-radius:2px;background:#fff;cursor:pointer;
+    display:grid;place-items:center;transition:background .15s}
+  .checks input:checked{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .sf-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;padding-top:24px}
+  .sf-foot button{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:3px;background:var(--ink);color:#fff;font-weight:500;font-size:1rem;
+    transition:opacity .2s}
+  .sf-foot button:hover{opacity:.82}
+  .sf-foot button:disabled{opacity:.5;cursor:default}
+  .sf-foot button svg{width:16px}
+  .sf-foot .alt{color:var(--dim);font-size:.94rem}
+  .sf-foot .alt a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .status{width:100%;font-size:.94rem;color:var(--dim)}
+  .status.err{color:#a3321f}
+  .sent{padding:34px 0 10px;border-top:1px solid var(--ink);margin-top:clamp(26px,4vw,40px)}
+  .sent p{font-size:1.1rem;max-width:52ch}
+  .sent button{margin-top:16px;color:var(--dim);text-decoration:underline;text-underline-offset:3px;font-size:.94rem}
+  @media (max-width:640px){.row{grid-template-columns:1fr;gap:8px}}
 
-  /* ============ FOOTER ============ */
-  footer{margin:0 var(--pad);padding:28px 0 calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;font-size:.92rem}
-  .others{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+  /* ============ FOOTER: other sites left, email + number bottom right ============ */
+  footer{background:#fff;padding:26px var(--pad) calc(28px + env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:1fr auto;align-items:end;gap:26px 40px;font-size:.92rem}
+  footer::before{content:"";grid-column:1/-1;height:1px;background:var(--line);margin-bottom:-2px}
+  .others{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
   .others .lead{color:var(--dim)}
   .others svg{width:24px;color:var(--dim)}
   .others a{padding:7px 15px;border:1px solid var(--line);border-radius:100px;transition:background .2s,color .2s,border-color .2s}
-  .others a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .reach{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--dim)}
-  .reach a{color:var(--ink);transition:opacity .2s}
+  .others a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .copy{font-size:.8rem;color:var(--faint)}
+  .reach{justify-self:end;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 20px}
+  .reach a{transition:opacity .2s}
   .reach a:hover{opacity:.55}
-  .copy{width:100%;font-size:.78rem;color:var(--faint)}
+  @media (max-width:640px){footer{grid-template-columns:1fr}.reach{justify-self:start;justify-content:flex-start}.copy{order:3}}
 
   /* ============ GALLERY OVERLAY ============ */
   .scrim{position:fixed;inset:0;z-index:100;background:rgba(8,8,8,.76);
@@ -205,7 +226,7 @@
 
 <header class="bar">
   <a class="name" href="#top">Lucky</a>
-  <a class="phone" href="tel:+19714203236">971.420.3236</a>
+  <div class="mid"><a href="tel:+19714203236">971.420.3236</a><a href="mailto:contact@revisualmedia.com">contact@revisualmedia.com</a></div>
   <nav class="kind" aria-label="Sections"><a href="#photo">Photo</a><span aria-hidden="true">+</span><a href="#video">Video</a></nav>
 </header>
 
@@ -224,45 +245,54 @@
   </section>
 
   <section id="contact" class="collab">
-    <h2 class="reveal">Want to <em>collaborate?</em></h2>
-    <div class="down" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></div>
+    <div class="paper reveal">
+      <h2>Want to collaborate?</h2>
+      <p class="intro">Fill this out and it comes straight to me.</p>
 
-    <form id="collabForm" class="reveal">
-      <div class="f">
-        <label for="f-name">Name</label>
-        <input id="f-name" name="name" autocomplete="name" required>
-      </div>
-      <div class="f">
-        <label for="f-email">Email</label>
-        <input id="f-email" name="email" type="email" autocomplete="email" required>
-      </div>
-      <div class="f">
-        <label for="f-phone">Phone <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
-        <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-      </div>
-      <div class="f">
-        <label for="f-when">Date or deadline <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
-        <input id="f-when" name="when">
-      </div>
-      <fieldset>
-        <legend>What do you need?</legend>
-        <div class="chips">
-          <label class="chip"><input type="checkbox" name="need" value="Photo"><span>Photo</span></label>
-          <label class="chip"><input type="checkbox" name="need" value="Video"><span>Video</span></label>
-          <label class="chip"><input type="checkbox" name="need" value="Real estate"><span>Real estate</span></label>
-          <label class="chip"><input type="checkbox" name="need" value="Event"><span>Event</span></label>
-          <label class="chip"><input type="checkbox" name="need" value="Something else"><span>Something else</span></label>
+      <form id="collabForm">
+        <div class="row">
+          <label class="lbl" for="f-name"><span class="n">01</span>Name</label>
+          <input id="f-name" name="name" autocomplete="name" maxlength="120" required>
         </div>
-      </fieldset>
-      <div class="f full">
-        <label for="f-msg">Tell me about it</label>
-        <textarea id="f-msg" name="message" rows="4" required></textarea>
+        <div class="row">
+          <label class="lbl" for="f-email"><span class="n">02</span>Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+        </div>
+        <div class="row">
+          <label class="lbl" for="f-phone"><span class="n">03</span>Phone<span class="opt">optional</span></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+        </div>
+        <div class="row">
+          <label class="lbl" for="f-when"><span class="n">04</span>Date or deadline<span class="opt">optional</span></label>
+          <input id="f-when" name="when" maxlength="120">
+        </div>
+        <div class="row" role="group" aria-labelledby="f-need">
+          <span class="lbl" id="f-need"><span class="n">05</span>What do you need?</span>
+          <div class="checks">
+            <label><input type="checkbox" name="need" value="Photo">Photo</label>
+            <label><input type="checkbox" name="need" value="Video">Video</label>
+            <label><input type="checkbox" name="need" value="Real estate">Real estate</label>
+            <label><input type="checkbox" name="need" value="Event">Event</label>
+            <label><input type="checkbox" name="need" value="Something else">Something else</label>
+          </div>
+        </div>
+        <div class="row">
+          <label class="lbl" for="f-msg"><span class="n">06</span>Tell me about it</label>
+          <textarea id="f-msg" name="message" rows="5" maxlength="5000" required></textarea>
+        </div>
+        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="sf-foot">
+          <button type="submit"><span class="btn-text">Send form</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="alt">Or send an email to <a href="mailto:contact@revisualmedia.com">contact@revisualmedia.com</a></p>
+          <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="sent" id="formSent" hidden>
+        <p>Thanks, <span data-name></span>. Your form has been sent and I’ll get back to you at <span data-email></span>.</p>
+        <button type="button" id="sendAnother">Send another</button>
       </div>
-      <div class="send">
-        <button type="submit">Send <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <p class="status" id="formStatus" role="status"></p>
-      </div>
-    </form>
+    </div>
   </section>
 </main>
 
@@ -274,12 +304,11 @@
     <a href="#contact">Websites</a>
     <a href="https://creatorapps.app" target="_blank" rel="noopener">Apps</a>
   </div>
+  <p class="copy">© <span id="yr">2026</span> Lucky Media, LLC · Portland, Oregon</p>
   <div class="reach">
-    <span>Contact at Revisual Media</span>
     <a href="mailto:contact@revisualmedia.com">contact@revisualmedia.com</a>
     <a href="tel:+19714203236">971.420.3236</a>
   </div>
-  <p class="copy">© <span id="yr">2026</span> Lucky Shots · Portland, Oregon</p>
 </footer>
 
 <!-- gallery overlay (one, reused by every tile) -->
@@ -381,7 +410,7 @@ const filmIO = 'IntersectionObserver' in window
   : null;
 FILMS.forEach(f => {
   const el = document.createElement('div');
-  el.className = 'film reveal';
+  el.className = 'film';
   const poster = picture(big, f.poster, 1800, [1000, 1800, 2600], '100vw');
   poster.classList.add('poster');
   el.append(poster);
@@ -496,7 +525,7 @@ function openGallery(i, tile) {
   tile.style.visibility = 'hidden';
   sheet.style.opacity = '0';
   fly.animate([
-    { ...box(from), borderRadius: '10px', filter: 'brightness(1)' },
+    { ...box(from), borderRadius: getComputedStyle(tile).borderTopLeftRadius, filter: 'brightness(1)' },
     { ...box(to), borderRadius: sheetRadius(), filter: 'brightness(.3)' }
   ], { duration: 640, easing: EASE, fill: 'forwards' }).onfinish = () => {
     sheet.style.opacity = '';
@@ -530,7 +559,7 @@ function closeGallery() {
     sheet.style.opacity = '0';
     fly.animate([
       { ...start, opacity: 1 },
-      { ...box(to), borderRadius: '10px', filter: 'brightness(1)', opacity: 1 }
+      { ...box(to), borderRadius: '0px', filter: 'brightness(1)', opacity: 1 }
     ], { duration: 560, easing: EASE, fill: 'forwards' }).onfinish = () => { fly.remove(); done(); };
   };
 }
@@ -567,22 +596,47 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ---------- collaborate form: opens an email with everything filled in ---------- */
-const form = $('#collabForm'), statusEl = $('#formStatus');
-form.addEventListener('submit', e => {
+/* ---------- collaborate form: sends straight to the inbox (api/contact.js, via Resend) ---------- */
+const form = $('#collabForm'), statusEl = $('#formStatus'), sentEl = $('#formSent');
+const sendB = form.querySelector('button[type=submit]'), sendLabel = sendB.querySelector('.btn-text');
+const openedAt = Date.now();
+const newId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/[^\w-]/g, '').slice(0, 64);
+let formId = newId();
+
+form.addEventListener('submit', async e => {
   e.preventDefault();
+  if (form.dataset.busy) return;
   const d = new FormData(form);
-  const name = (d.get('name') || '').trim();
-  const needs = d.getAll('need').join(', ');
-  const lines = [`Name: ${name}`, `Email: ${d.get('email')}`];
-  if (d.get('phone')) lines.push(`Phone: ${d.get('phone')}`);
-  if (d.get('when')) lines.push(`Date or deadline: ${d.get('when')}`);
-  if (needs) lines.push(`Looking for: ${needs}`);
-  lines.push('', d.get('message') || '');
-  const subject = `Lucky Shots: ${needs || 'new project'} from ${name}`;
-  location.href = `mailto:${SEND_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-  statusEl.innerHTML = 'Your email app should open with this filled in. If it doesn’t, email <a href="mailto:' + SEND_TO + '"><u>' + SEND_TO + '</u></a> or text <a href="tel:+19714203236"><u>971.420.3236</u></a>.';
+  const data = {
+    name: (d.get('name') || '').trim(), email: (d.get('email') || '').trim(),
+    phone: d.get('phone') || '', when: d.get('when') || '', needs: d.getAll('need'),
+    message: d.get('message') || '', company: d.get('company') || '',
+    t: Date.now() - openedAt, id: formId,
+  };
+  form.dataset.busy = '1';
+  sendB.disabled = true; sendLabel.textContent = 'Sending…';
+  statusEl.className = 'status'; statusEl.textContent = '';
+  try {
+    const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) {
+      sentEl.querySelector('[data-name]').textContent = data.name.split(' ')[0] || 'you';
+      sentEl.querySelector('[data-email]').textContent = data.email;
+      form.hidden = true; sentEl.hidden = false;
+      form.reset(); formId = newId();
+      return;
+    }
+    statusEl.className = 'status err';
+    statusEl.textContent = r.status === 400 && j.error ? j.error : `That didn’t send. Please try again, or email ${SEND_TO}.`;
+  } catch {
+    statusEl.className = 'status err';
+    statusEl.textContent = `Couldn’t reach the server. Please try again, or email ${SEND_TO}.`;
+  } finally {
+    delete form.dataset.busy;
+    sendB.disabled = false; sendLabel.textContent = 'Send form';
+  }
 });
+$('#sendAnother').addEventListener('click', () => { sentEl.hidden = true; form.hidden = false; $('#f-name').focus(); });
 
 $('#yr').textContent = new Date().getFullYear();
 </script>
