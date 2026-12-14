@@ -186,10 +186,10 @@
   footer{background:#fff;padding:26px var(--pad) calc(28px + env(safe-area-inset-bottom));
     display:grid;grid-template-columns:1fr auto;align-items:end;gap:26px 40px;font-size:.92rem}
   footer::before{content:"";grid-column:1/-1;height:1px;background:var(--line);margin-bottom:-2px}
-  .others{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+  .others{grid-column:1/-1;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;font-size:.8rem;white-space:nowrap}
   .others .lead{color:var(--dim)}
-  .others svg{width:24px;color:var(--dim)}
-  .others a{padding:7px 15px;border:1px solid var(--line);border-radius:100px;transition:background .2s,color .2s,border-color .2s}
+  .others svg{width:16px;flex:none;color:var(--dim);margin-right:2px}
+  .others a{padding:4px 11px;line-height:1.4;border:1px solid var(--line);border-radius:100px;transition:background .2s,color .2s,border-color .2s}
   .others a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
   .copy{font-size:.8rem;color:var(--faint)}
   .reach{justify-self:end;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 20px}
@@ -198,13 +198,12 @@
   @media (max-width:640px){
     .collab{padding-bottom:36px}
     .status:empty{display:none}
-    footer{grid-template-columns:1fr;gap:22px;padding-top:28px;font-size:.95rem}
-    .others{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    .others .lead{grid-column:1/-1;font-size:.85rem}
-    .others svg{display:none}
-    .others a{text-align:center;padding:11px 4px;font-size:.9rem}
-    .reach{justify-self:stretch;flex-direction:column;align-items:flex-start;gap:6px;padding-top:20px;border-top:1px solid var(--line)}
-    .copy{order:3}
+    footer{grid-template-columns:1fr;gap:12px;padding-top:18px;padding-bottom:calc(16px + env(safe-area-inset-bottom));font-size:.8rem}
+    .others{gap:6px;font-size:clamp(.66rem,3vw,.76rem)}
+    .others svg{width:13px;margin-right:0}
+    .others a{padding:3px 9px}
+    .reach{justify-self:stretch;flex-wrap:nowrap;justify-content:space-between;gap:10px;padding-top:11px;border-top:1px solid var(--line);white-space:nowrap}
+    .copy{order:3;font-size:.68rem;margin-top:-4px}
   }
 
   /* ============ GALLERY OVERLAY: the page blurs and dims, the photo floats on top, liquid-glass controls ============ */
