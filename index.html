@@ -279,7 +279,7 @@
     <span class="lead">Other sites + skills</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
     <a href="https://revisualmedia.com" target="_blank" rel="noopener">Real estate</a>
-    <a href="#contact">Websites</a>
+    <a href="https://www.revisualdigital.com" target="_blank" rel="noopener">Websites</a>
     <a href="https://creatorapps.app" target="_blank" rel="noopener">Apps</a>
   </div>
   <p class="copy">© <span id="yr">2026</span> Lucky Media, LLC · Portland, Oregon</p>
@@ -306,20 +306,20 @@
 /* =====================================================================
    EDIT HERE. The photos and videos come from these two lists.
 
-   Photos: each entry is either an image path like "photos/food/01.jpg"
-   (drop the files next to index.html) or a full https:// link.
-   The long numbers that are there now are Unsplash placeholders.
+   Photos live in photos/<gallery>/. Each photo has two copies:
+   name.jpg (large, 2400px) and name-s.jpg (small, 1100px), and the list
+   names the large one. A full https:// link works too.
    The FIRST photo in each list is the tile's cover.
    ===================================================================== */
 const GALLERIES = [
-  { title:'Portraits', photos:['1438761681033-6461ffad8d80','1494790108377-be9c29b29330','1500648767791-00dcc994a43e','1534528741775-53994a69daeb','1507003211169-0a1dd7228f2d','1544005313-94ddf0286df2','1506794778202-cad84cf45f1d','1531746020798-e6953c6e8e04','1492562080023-ab3db95bfbce','1517841905240-472988babdf9'] },
-  { title:'Weddings', photos:['1511285560929-80b456fea0bc','1519741497674-611481863552','1465495976277-4387d4b0b4c6','1606800052052-a08af7148866','1520854221256-17451cc331bf','1523438885200-e635ba2c371e','1469371670807-013ccf25f16a','1522673607200-164d1b6ce486'] },
-  { title:'Events', photos:['1470229722913-7c0e2dbbafd3','1492684223066-81342ee5ff30','1540575467063-178a50c2df87','1514525253161-7a46d19cd819','1501281668745-f7f57925c3b4','1505236858219-8359eb29e329','1511578314322-379afb476865','1459749411175-04bf5292ceea'] },
-  { title:'Real Estate', photos:['1600585154340-be6161a56a0c','1512917774080-9991f1c4c750','1600596542815-ffad4c1539a9','1600607687939-ce8a6c25118c','1600566753190-17f0baa2a6c3','1564013799919-ab600027ffc6','1502672260266-1c1ef2d93688','1484154218962-a197022b5858','1493809842364-78817add7ffb'] },
-  { title:'Food', photos:['1504674900247-0877df9cc836','1546069901-ba9599a7e63c','1565299624946-b28f40a0ae38','1540189549336-e6e99c3679fe','1567620905732-2d1ec7ab7445','1482049016688-2d3e1b311543','1476224203421-9ac39bcb3327','1414235077428-338989a2e8c0'] },
-  { title:'Product', photos:['1542291026-7eec264c27ff','1523275335684-37898b6baf30','1505740420928-5e560c06d30e','1526170375885-4d8ecf77b99f','1572635196237-14b3f281503f','1560343090-f0409e92791a','1491553895911-0055eca6402d'] },
-  { title:'Landscape', photos:['1501785888041-af3ef285b470','1469474968028-56623f02e42e','1470071459604-3b5ec3a7fe05','1506905925346-21bda4d32df4','1441974231531-c6227db76b6e','1447752875215-b2761acb3c5d','1472214103451-9374bd1c798e','1464822759023-fed622ff2c3b','1500530855697-b586d89ba3ee','1433086966358-54859d0ed716'] },
-  { title:'City', photos:['1519501025264-65ba15a82390','1449824913935-59a10b8d2000','1477959858617-67f85cf4f1df','1480714378408-67cf0d13bc1b','1514565131-fce0801e5785','1444723121867-7a241cacace9','1496442226666-8d4d0e62e6e9'] },
+  { title:'Events', photos:['photos/events/quinceanera-20.jpg','photos/events/quinceanera-36.jpg','photos/events/quinceanera-91.jpg','photos/events/quinceanera-51.jpg','photos/events/quinceanera-59.jpg','photos/events/barn-sound-bath-event.jpg'] },
+  { title:'Weddings', photos:['photos/weddings/wedding-74.jpg','photos/weddings/wedding-214.jpg','photos/weddings/wedding-82.jpg','photos/weddings/wedding-86.jpg','photos/weddings/wedding-2.jpg'] },
+  { title:'Concerts', photos:['photos/concerts/folk-forage-85.jpg','photos/concerts/banana-pitch8-12-24-37.jpg','photos/concerts/folk-forage-211.jpg','photos/concerts/4-6-24-100.jpg','photos/concerts/4-6-24-32.jpg','photos/concerts/folk-forage-297.jpg'] },
+  { title:'Portraits', photos:['photos/portraits/alex-headshots-8-13-24-9.jpg','photos/portraits/joe-headshots-14.jpg','photos/portraits/muhammed-bah-6.jpg','photos/portraits/trevor-pt-photoshoot-45.jpg','photos/portraits/newborn-aviv-2.jpg','photos/portraits/ljs01231-edit.jpg'] },
+  { title:'Product & Food', photos:['photos/product-food/ljs05093-edit-3.jpg','photos/product-food/img-9853-20.jpg','photos/product-food/img-5578-2-edited.jpg','photos/product-food/img-9847-17.jpg','photos/product-food/ljs04346-edit-edit-1.jpg','photos/product-food/ljs05017-18.jpg'] },
+  { title:'Fashion & Brands', photos:['photos/fashion-brands/ljs09351-17.jpg','photos/fashion-brands/ljs08287-27.jpg','photos/fashion-brands/dsc06659-1.jpg','photos/fashion-brands/dsc08808-114.jpg','photos/fashion-brands/dsc09208-3.jpg','photos/fashion-brands/dsc06223-29.jpg'] },
+  { title:'Real Estate', photos:['photos/real-estate/dsc08025-copy.jpg','photos/real-estate/dsc04539.jpg','photos/real-estate/dsc07642-edited.jpg','photos/real-estate/dsc04647.jpg','photos/real-estate/dsc07452.jpg','photos/real-estate/dsc07713.jpg'] },
+  { title:'Personal Favourites', photos:['photos/favourites/1.jpg','photos/favourites/dsc01780-184.jpg','photos/favourites/4.jpg','photos/favourites/ljs09687-23.jpg','photos/favourites/644d1612-48d6-4e70-b354-7abdad0478e4.jpg','photos/favourites/61d9770a-2b19-4a49-ac07-2fa361d6f5c3.jpg'] },
 ];
 
 /* Videos. youtube: the id from a YouTube link (youtube.com/watch?v=THIS_PART).
@@ -337,9 +337,12 @@ const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const PH = /^\d{9,}-[0-9a-f]{6,}$/;                    // an Unsplash placeholder id
 const ux = (id, q) => `https://images.unsplash.com/photo-${id}?auto=format&q=72&${q}`;
-const sq  = (p, w) => PH.test(p) ? ux(p, `fit=crop&w=${w}&h=${w}`) : p;
-const big = (p, w) => PH.test(p) ? ux(p, `fit=max&w=${w}`) : p;
-const srcset = (fn, p, ws) => PH.test(p) ? ws.map(w => `${fn(p, w)} ${w}w`).join(', ') : '';
+const LOCAL = p => !PH.test(p) && !/^https?:/.test(p);   // a photos/... file with a -s small copy
+const small = p => p.replace(/\.jpg$/i, '-s.jpg');
+const sq  = (p, w) => PH.test(p) ? ux(p, `fit=crop&w=${w}&h=${w}`) : LOCAL(p) && w <= 1100 ? small(p) : p;
+const big = (p, w) => PH.test(p) ? ux(p, `fit=max&w=${w}`) : LOCAL(p) && w <= 1100 ? small(p) : p;
+const srcset = (fn, p, ws) => PH.test(p) ? ws.map(w => `${fn(p, w)} ${w}w`).join(', ')
+  : LOCAL(p) ? `${small(p)} 1100w, ${p} 2400w` : '';
 const icon = d => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>`;
 
 function picture(fn, p, w, ws, sizes, alt = '') {
