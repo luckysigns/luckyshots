@@ -103,10 +103,11 @@
   @media (hover:hover){.tile .cue{display:none}}
   @media (hover:none){
     .tile{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-    .tile .label{transition:opacity .12s ease,transform .3s var(--ease)}
-    .tile::after{transition:opacity .12s ease}
-    .tiles.scrolling .tile::after{opacity:.8}
-    .tiles.scrolling .tile .label{opacity:1;transform:none}
+    /* fade out gently the moment scrolling stops; fade in quickly when it starts */
+    .tile .label{transition:opacity .45s ease,transform .55s var(--ease)}
+    .tile::after{transition:opacity .45s ease}
+    .tiles.scrolling .tile::after{opacity:.8;transition:opacity .15s ease}
+    .tiles.scrolling .tile .label{opacity:1;transform:none;transition:opacity .15s ease,transform .3s var(--ease)}
     .tile.pressed .cue{opacity:1;transform:translate(-50%,-50%)}
     .tile.pressed img{transform:scale(1.05)}
     .tiles .tile.pressed .label,.tiles .tile.pressed::after{opacity:0}
