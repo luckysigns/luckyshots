@@ -2,468 +2,589 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lucky Shots — Photography & Video</title>
-<meta name="description" content="Photography and video portfolio. Portland, Oregon.">
-<meta property="og:title" content="Lucky Shots — Photography & Video">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucky Shots · Photo + Video · Portland</title>
+<meta name="description" content="Lucky Shots. Photo and video in Portland, Oregon. Call or text 971.420.3236.">
+<meta property="og:title" content="Lucky Shots · Photo + Video">
+<meta property="og:description" content="Photo and video in Portland, Oregon.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://www.luckyshots.pro/">
+<meta name="theme-color" content="#f4f3ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23f4f3ef'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
   :root{
-    --bg:#000;
-    --ink:#f4f4f5;
-    --ink-dim:#a1a1aa;
-    --ink-faint:#52525b;
-    --line:rgba(255,255,255,.12);
-    --accent:#fff;
-    --nav-h:62px;
+    --bg:#f4f3ef; --ink:#121212; --dim:#6d6c67; --faint:#a3a19a; --line:rgba(18,18,18,.13);
+    --gap:10px; --pad:clamp(12px,2.6vw,32px); --bar:58px; --r:10px;
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --sans:'Inter Tight',system-ui,-apple-system,'Helvetica Neue',sans-serif;
+    --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition-duration:.01ms!important}}
-  body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
   img{display:block;max-width:100%}
-  a{color:inherit}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::selection{background:var(--ink);color:var(--bg)}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  #photo,#video,#contact{scroll-margin-top:var(--bar)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* ============ NAV ============ */
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
-    display:flex;align-items:center;justify-content:space-between;
-    padding:0 clamp(16px,4vw,32px);
-    background:rgba(0,0,0,.6);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
-    border-bottom:1px solid var(--line);transition:transform .35s ease}
-  nav.hidden{transform:translateY(-100%)}
-  .brand{font-weight:600;font-size:1.05rem;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:8px}
-  .brand .dot{width:7px;height:7px;border-radius:50%;background:#fff}
-  /* desktop filter row */
-  .filters{display:flex;gap:4px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.78rem}
-  .filters button,.filters a{background:none;border:none;color:var(--ink-dim);cursor:pointer;
-    padding:8px 13px;border-radius:8px;font:inherit;text-decoration:none;transition:color .2s,background .2s;white-space:nowrap}
-  .filters button:hover,.filters a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-  .filters button.active{color:#000;background:#fff}
-  .filters .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
-  /* hamburger */
-  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
-  .burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s}
-  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .burger.open span:nth-child(2){opacity:0}
-  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-  /* mobile drawer */
-  .drawer{position:fixed;top:var(--nav-h);left:0;right:0;z-index:99;
-    background:rgba(0,0,0,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-    border-bottom:1px solid var(--line);
-    display:flex;flex-direction:column;padding:8px 0;
-    transform:translateY(-120%);transition:transform .38s cubic-bezier(.4,0,.2,1);font-family:'JetBrains Mono',monospace}
-  .drawer.open{transform:translateY(0)}
-  .drawer button,.drawer a{background:none;border:none;color:var(--ink-dim);text-align:left;
-    font:inherit;font-size:.9rem;padding:14px clamp(16px,4vw,32px);cursor:pointer;text-decoration:none;transition:color .2s,background .2s}
-  .drawer button:hover,.drawer a:hover,.drawer button.active{color:var(--ink);background:rgba(255,255,255,.05)}
-  .drawer button.active{color:#fff}
-
-  @media(max-width:760px){
-    .filters{display:none}
-    .burger{display:flex}
+  /* ============ TOP BAR: name, number, photo + video. Nothing else. ============ */
+  .bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:0 var(--pad);
+    background:rgba(244,243,239,.84);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+  .bar .name{justify-self:start;font-weight:600;font-size:1.2rem;letter-spacing:-.02em}
+  .bar .phone{font-size:.98rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .bar .kind{justify-self:end;display:flex;gap:.35em;font-size:.98rem;color:var(--faint)}
+  .bar .kind a{color:var(--ink)}
+  .bar a{transition:opacity .2s}
+  .bar a:hover{opacity:.5}
+  @media (max-width:520px){
+    .bar .name{font-size:1.05rem}
+    .bar .phone,.bar .kind{font-size:.86rem}
   }
 
-  /* ============ HERO ============ */
-  .hero{height:100vh;min-height:560px;position:relative;display:flex;align-items:flex-end;overflow:hidden}
-  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.78)}
-  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.3) 0%,transparent 30%,transparent 55%,rgba(0,0,0,.85) 100%)}
-  .hero-copy{position:relative;z-index:2;padding:clamp(24px,6vw,64px);max-width:760px}
-  .hero-copy h1{font-size:clamp(2.6rem,8vw,5.5rem);font-weight:700;line-height:.95;letter-spacing:-.03em;margin-bottom:14px}
-  .hero-copy p{font-size:clamp(1rem,2.2vw,1.25rem);color:var(--ink-dim);max-width:460px}
-  .scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;
-    font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--ink-dim);letter-spacing:.1em;
-    display:flex;flex-direction:column;align-items:center;gap:6px;animation:bob 2.2s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+  /* ============ PHOTO TILES: 4 across, 2 down (2 across on phones) ============ */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);padding:calc(var(--bar) + 4px) var(--pad) 0}
+  @media (max-width:820px){.tiles{grid-template-columns:repeat(2,1fr)}}
+  .tile{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:#e3e1da;text-align:left;isolation:isolate;
+    transition:transform .6s var(--ease),opacity .45s ease,filter .45s ease,box-shadow .6s var(--ease);
+    animation:rise .9s var(--ease) backwards;animation-delay:calc(var(--i,0) * 70ms + 80ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}}
+  .tile img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease,transform 1.2s var(--ease)}
+  .tile img.in{opacity:1}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.62));opacity:0;transition:opacity .45s ease}
+  .tile .label{position:absolute;z-index:1;left:clamp(12px,1.4vw,20px);right:clamp(12px,1.4vw,20px);bottom:clamp(10px,1.2vw,18px);
+    display:flex;align-items:flex-end;justify-content:space-between;gap:8px;color:#fff;
+    opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .6s var(--ease)}
+  .tile .label b{font-weight:500;font-size:clamp(1rem,1.7vw,1.45rem);letter-spacing:-.01em;line-height:1.1}
+  .tile .label small{font-size:.72rem;letter-spacing:.06em;opacity:.85;white-space:nowrap}
+  @media (hover:hover){
+    .tiles:has(.tile:hover) .tile:not(:hover){opacity:.5;filter:saturate(.5)}
+    .tile:hover{transform:scale(1.035);box-shadow:0 30px 60px -28px rgba(0,0,0,.55);z-index:2}
+    .tile:hover img{transform:scale(1.09)}
+    .tile:hover::after,.tile:hover .label{opacity:1;transform:none}
+  }
+  .tile:focus-visible::after,.tile:focus-visible .label{opacity:1;transform:none}
+  @media (hover:none){.tile::after{opacity:.8}.tile .label{opacity:1;transform:none}}
 
-  /* ============ GALLERY ============ */
-  .gallery{display:flex;flex-direction:column}
-  /* each slide: full-bleed, one per row */
-  figure.shot{position:relative;width:100%;margin:0;background:#0a0a0a;overflow:hidden}
-  figure.shot img{width:100%;height:auto;object-fit:cover;
-    opacity:0;transform:scale(1.04);transition:opacity 1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
-  figure.shot img.loaded{opacity:1;transform:scale(1)}
-  /* caption overlay */
-  figcaption{position:absolute;left:0;bottom:0;padding:clamp(16px,4vw,40px);z-index:2;
-    pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;
-    text-shadow:0 2px 20px rgba(0,0,0,.6)}
-  figure.shot:hover figcaption{opacity:1;transform:translateY(0)}
-  figure.shot::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),transparent 35%);opacity:0;transition:opacity .5s;pointer-events:none}
-  figure.shot:hover::after{opacity:1}
-  figcaption .ttl{font-size:1.15rem;font-weight:600}
-  figcaption .meta{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ink-dim);margin-top:2px}
-  @media(hover:none){figcaption{opacity:1;transform:none}figure.shot::after{opacity:.7}}
+  /* ============ VIDEOS: single cinematic tiles, edge to edge ============ */
+  .films{display:grid;gap:var(--gap);margin-top:var(--gap)}
+  .film{position:relative;width:100%;aspect-ratio:21/9;max-height:88vh;overflow:hidden;background:#0b0b0b;color:#fff}
+  @media (max-width:1000px){.film{aspect-ratio:16/9}}
+  @media (max-width:600px){.film{aspect-ratio:4/5}}
+  .film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);opacity:0;transition:opacity 1.2s ease}
+  .film .poster.in{opacity:1}
+  .film.live img.poster{animation:drift 26s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-1.6%,-1.2%)}}
+  .film::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(205deg,rgba(0,0,0,.5),transparent 38%),linear-gradient(0deg,rgba(0,0,0,.25),transparent 30%)}
+  .film .tag{position:absolute;z-index:2;top:clamp(14px,2.2vw,28px);right:clamp(16px,2.6vw,34px);text-align:right;
+    font-size:.74rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
+  .film .tag small{display:block;margin-top:6px;font-size:.78rem;letter-spacing:.06em;text-transform:none;opacity:.72}
+  .film .play{position:absolute;z-index:2;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;
+    display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .45s var(--ease),background .3s}
+  .film .play svg{width:24px;margin-left:4px}
+  .film:hover .play{transform:scale(1.08);background:rgba(255,255,255,.26)}
+  .film.playing{aspect-ratio:16/9;max-height:none}
+  .film.playing::after{display:none}
+  .film iframe{position:absolute;inset:0;z-index:3;width:100%;height:100%;border:0}
 
-  /* category section labels between groups */
-  .cat-label{padding:clamp(40px,8vh,90px) clamp(16px,4vw,32px) clamp(20px,4vh,40px);scroll-margin-top:var(--nav-h)}
-  .cat-label .idx{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--ink-faint);display:block;margin-bottom:8px}
-  .cat-label h2{font-size:clamp(1.6rem,5vw,2.6rem);font-weight:600;letter-spacing:-.02em}
-  .cat-label p{color:var(--ink-dim);margin-top:8px;max-width:480px;font-size:.95rem}
+  /* ============ PROJECTS: three boxes, picture with a short write-up beside it ============ */
+  .projects{padding:clamp(64px,9vw,120px) var(--pad) 0}
+  .kicker{font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
+  .proj-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,32px)}
+  @media (max-width:1050px){.proj-row{grid-template-columns:1fr;gap:22px}}
+  .proj a{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:16px;align-items:start}
+  @media (max-width:1050px){.proj a{grid-template-columns:minmax(110px,220px) 1fr}}
+  @media (max-width:600px){.proj a{grid-template-columns:38% 1fr;gap:14px}.proj .pic{aspect-ratio:1}}
+  .proj .pic{aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#e3e1da}
+  .proj .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+  .proj a:hover .pic img{transform:scale(1.06)}
+  .proj h3{font-size:1.05rem;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+  .proj .what{margin-top:4px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .proj .txt{margin-top:10px;font-size:.88rem;line-height:1.5;color:#3d3c39}
+  .proj .more{display:inline-flex;gap:6px;margin-top:12px;font-size:.85rem;font-weight:500}
+  .proj .more i{font-style:normal;transition:transform .3s var(--ease)}
+  .proj a:hover .more i{transform:translateX(4px)}
 
-  /* hidden when filtered out */
-  .hide{display:none !important}
+  /* ============ WANT TO COLLABORATE + FORM ============ */
+  .collab{padding:clamp(90px,12vw,170px) var(--pad) clamp(70px,9vw,120px);text-align:center}
+  .collab h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.7rem,7.6vw,6.2rem);line-height:1;letter-spacing:-.01em}
+  .collab h2 em{font-style:italic}
+  .down{display:grid;place-items:center;width:56px;height:56px;margin:30px auto 44px;border-radius:50%;border:1px solid var(--line);animation:bob 2.2s ease-in-out infinite}
+  .down svg{width:20px}
+  @keyframes bob{50%{transform:translateY(9px)}}
+  form{max-width:760px;margin:0 auto;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:28px 30px}
+  @media (max-width:640px){form{grid-template-columns:1fr;gap:24px}}
+  .f{display:flex;flex-direction:column;gap:4px}
+  .f.full,fieldset,.send{grid-column:1/-1}
+  .f label,legend{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .f input,.f textarea{font:inherit;font-size:1.06rem;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);
+    border-radius:0;padding:8px 0 10px;outline:none;transition:border-color .25s;-webkit-appearance:none;appearance:none}
+  .f input:focus,.f textarea:focus{border-color:var(--ink)}
+  .f textarea{resize:vertical;min-height:120px}
+  fieldset{border:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;padding:9px 17px;border:1px solid var(--line);border-radius:100px;font-size:.92rem;cursor:pointer;
+    transition:background .2s,color .2s,border-color .2s}
+  .chip span:hover{border-color:var(--ink)}
+  .chip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+  .send{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .send button{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:100px;background:var(--ink);color:var(--bg);font-weight:500;
+    transition:transform .3s var(--ease),opacity .2s}
+  .send button:hover{transform:translateY(-2px)}
+  .send button svg{width:16px}
+  .status{font-size:.88rem;color:var(--dim);max-width:46ch}
 
-  /* ============ VIDEO ============ */
-  .video-wrap{padding:0;background:#000}
-  .video-item{position:relative;width:100%;aspect-ratio:16/9;background:#0a0a0a;overflow:hidden}
-  .video-item iframe,.video-item video{position:absolute;inset:0;width:100%;height:100%;border:0}
-  /* facade (click to load) so videos don't autoload and slow the page */
-  .video-facade{position:absolute;inset:0;cursor:pointer;z-index:2}
-  .video-facade img{width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:filter .3s,transform .6s}
-  .video-facade:hover img{filter:brightness(.5);transform:scale(1.03)}
-  .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;
-    background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .25s,background .25s}
-  .video-facade:hover .play{transform:translate(-50%,-50%) scale(1.08)}
-  .play svg{width:26px;height:26px;margin-left:4px;fill:#000}
-  .vid-cap{position:absolute;left:0;bottom:0;padding:clamp(16px,4vw,36px);z-index:3;pointer-events:none;text-shadow:0 2px 16px rgba(0,0,0,.7)}
-  .vid-cap .ttl{font-size:1.2rem;font-weight:600}
-  .vid-cap .meta{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ink-dim);margin-top:2px}
+  /* ============ FOOTER ============ */
+  footer{margin:0 var(--pad);padding:28px 0 calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;font-size:.92rem}
+  .others{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+  .others .lead{color:var(--dim)}
+  .others svg{width:24px;color:var(--dim)}
+  .others a{padding:7px 15px;border:1px solid var(--line);border-radius:100px;transition:background .2s,color .2s,border-color .2s}
+  .others a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .reach{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--dim)}
+  .reach a{color:var(--ink);transition:opacity .2s}
+  .reach a:hover{opacity:.55}
+  .copy{width:100%;font-size:.78rem;color:var(--faint)}
 
-  /* ============ CONTACT ============ */
-  #contact{scroll-margin-top:var(--nav-h);min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(48px,10vh,120px) clamp(20px,5vw,32px);border-top:1px solid var(--line)}
-  #contact h2{font-size:clamp(2rem,6vw,3.5rem);font-weight:700;letter-spacing:-.03em;margin-bottom:18px}
-  #contact p{color:var(--ink-dim);max-width:440px;margin-bottom:32px}
-  .mail{font-family:'JetBrains Mono',monospace;font-size:clamp(1rem,3vw,1.4rem);text-decoration:none;border-bottom:2px solid var(--line);padding-bottom:4px;transition:border-color .3s}
-  .mail:hover{border-color:#fff}
-  .socials{display:flex;gap:14px;margin-top:36px}
-  .soc{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--ink-dim);text-decoration:none;transition:transform .2s,color .2s,border-color .2s}
-  .soc:hover{transform:translateY(-3px);color:#fff;border-color:#fff}
-  .soc svg{width:20px;height:20px}
+  /* ============ GALLERY OVERLAY ============ */
+  .scrim{position:fixed;inset:0;z-index:100;background:rgba(8,8,8,.76);
+    backdrop-filter:blur(10px) saturate(.6);-webkit-backdrop-filter:blur(10px) saturate(.6);opacity:0;transition:opacity .45s ease}
+  .scrim.on{opacity:1}
+  .sheet{position:fixed;z-index:110;inset:clamp(0px,2.4vw,30px);border-radius:16px;overflow:hidden;
+    display:grid;grid-template-rows:auto minmax(0,1fr);background:#0e0e0e;color:#f3f2ee;box-shadow:0 40px 120px -30px rgba(0,0,0,.7)}
+  @media (max-width:700px){.sheet{inset:0;border-radius:0}}
+  .sheet[hidden],.scrim[hidden]{display:none}
+  .g-head{display:flex;align-items:center;gap:16px;padding:16px 16px 14px 24px;padding-top:max(16px,env(safe-area-inset-top))}
+  .g-head h2{font-weight:500;font-size:clamp(1.2rem,2.2vw,1.6rem);letter-spacing:-.01em}
+  .g-count{margin-right:auto;font-size:.8rem;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
+  .g-close{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .2s,transform .35s var(--ease)}
+  .g-close:hover{background:rgba(255,255,255,.16);transform:rotate(90deg)}
+  .g-close svg{width:16px}
+  .g-track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;
+    padding-bottom:max(clamp(14px,2.4vw,28px),env(safe-area-inset-bottom));outline:none}
+  .g-track::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0 clamp(12px,6vw,90px);scroll-snap-align:center;scroll-snap-stop:always}
+  .slide img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;opacity:0;transform:scale(.985);transition:opacity .6s ease,transform .8s var(--ease)}
+  .slide img.in{opacity:1;transform:none}
+  .g-nav{position:absolute;z-index:2;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;display:grid;place-items:center;color:#fff;
+    background:rgba(255,255,255,.08);transition:background .2s,opacity .25s}
+  .g-nav:hover{background:rgba(255,255,255,.18)}
+  .g-nav svg{width:18px}
+  .g-nav.prev{left:16px}
+  .g-nav.next{right:16px}
+  .g-nav:disabled{opacity:0;pointer-events:none}
+  @media (hover:none){.g-nav{display:none}}
+  .fly{position:fixed;z-index:120;object-fit:cover;pointer-events:none;will-change:left,top,width,height}
 
-  footer{text-align:center;padding:40px 20px;color:var(--ink-faint);font-family:'JetBrains Mono',monospace;font-size:.75rem;border-top:1px solid var(--line)}
+  /* gentle reveal as sections scroll in */
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s var(--ease)}
+  .js .reveal.seen{opacity:1;transform:none}
 
-  /* ============ VIDEO PANEL (slides over everything) ============ */
-  .videolink{background:none;border:none;color:var(--ink-dim);cursor:pointer;padding:8px 13px;border-radius:8px;font:inherit;transition:color .2s,background .2s;white-space:nowrap}
-  .videolink:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-  .videolink.active{color:#000;background:#fff}
-
-  #videoPanel{position:fixed;inset:0;z-index:200;background:#000;
-    display:flex;flex-direction:column;
-    opacity:0;visibility:hidden;transform:translateY(24px);
-    transition:opacity .4s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility .4s;
-    overflow-y:auto;overscroll-behavior:contain}
-  #videoPanel.open{opacity:1;visibility:visible;transform:none}
-  body.panel-open{overflow:hidden}
-  .vp-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
-    padding:clamp(20px,4vw,44px) clamp(16px,4vw,44px) clamp(14px,3vw,24px);
-    background:linear-gradient(to bottom,#000 62%,transparent)}
-  .vp-title{display:flex;flex-direction:column;gap:7px}
-  .vp-title .idx{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ink-faint);letter-spacing:.06em}
-  .vp-title h2{font-size:clamp(1.9rem,5vw,3.1rem);font-weight:700;letter-spacing:-.03em;line-height:1}
-  .vp-close{flex-shrink:0;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
-    background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;display:grid;place-items:center;
-    transition:transform .25s,background .25s,border-color .25s}
-  .vp-close:hover{transform:rotate(90deg);background:rgba(255,255,255,.1);border-color:#fff}
-  .vp-close svg{width:20px;height:20px}
-  .vp-sub{padding:0 clamp(16px,4vw,44px);color:var(--ink-dim);max-width:520px;font-size:.98rem;margin-bottom:clamp(24px,4vw,44px)}
-  .vp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.5vw,18px);
-    padding:0 clamp(16px,4vw,44px) clamp(44px,9vh,100px)}
-  @media(max-width:720px){.vp-grid{grid-template-columns:1fr}}
-  .vp-grid .video-item{aspect-ratio:16/9;border-radius:12px;width:100%}
-  @media(prefers-reduced-motion:reduce){#videoPanel{transition:opacity .01ms,visibility .01ms;transform:none}.vp-close:hover{transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+    .js .reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
 
-<!-- ============================================================
-     NAV  — collapses to hamburger drawer under 760px
-     ============================================================ -->
-<nav id="nav">
-  <a href="#top" class="brand"><span class="dot"></span>lucky shots</a>
-  <div class="filters" id="filters">
-    <button data-filter="all" class="active">all</button>
-    <button data-filter="portrait">portraits</button>
-    <button data-filter="landscape">landscape</button>
-    <button data-filter="event">events</button>
-    <button data-filter="realestate">real estate</button>
-    <span class="sep"></span>
-    <button class="videolink" data-openvideo>video</button>
-    <a href="#contact">contact</a>
-  </div>
-  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-</nav>
-<div class="drawer" id="drawer">
-  <button data-filter="all" class="active">all photos</button>
-  <button data-filter="portrait">portraits</button>
-  <button data-filter="landscape">landscape</button>
-  <button data-filter="event">events</button>
-  <button data-filter="realestate">real estate</button>
-  <button data-openvideo>video</button>
-  <a href="#contact">contact</a>
-</div>
-
-<span id="top"></span>
-
-<!-- ============================================================
-     HERO  — replace src with your best wide shot
-     ============================================================ -->
-<header class="hero">
-  <!-- REPLACE: hero image. Use a wide, high-impact photo. -->
-  <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=2000&q=80"
-       alt="Featured photograph" fetchpriority="high">
-  <div class="hero-copy">
-    <h1>Lucky Shots</h1>
-    <p>Photography &amp; video from Portland, Oregon. Light, motion, and the moments in between.</p>
-  </div>
-  <div class="scrollcue">SCROLL<span>↓</span></div>
+<header class="bar">
+  <a class="name" href="#top">Lucky</a>
+  <a class="phone" href="tel:+19714203236">971.420.3236</a>
+  <nav class="kind" aria-label="Sections"><a href="#photo">Photo</a><span aria-hidden="true">+</span><a href="#video">Video</a></nav>
 </header>
 
-<!-- ============================================================
-     GALLERY
-     Each <figure class="shot" data-cat="..."> is one full-bleed row.
-     data-cat must match a filter button: portrait | landscape | event | realestate
-     
-     >>> HOW TO ADD YOUR OWN PHOTOS <<<
-     Replace the src/srcset URLs with your hosted image URLs.
-     If using Bunny / Cloudflare Images / Cloudinary, request sizes by
-     appending a width param, e.g.  yourcdn.com/photo.jpg?width=1600
-     The srcset lets the browser pick the right size per screen = fast loads.
-     Keep loading="lazy" so off-screen images don't download until needed.
-     ============================================================ -->
-<div class="gallery" id="gallery">
+<main id="top">
+  <h1 class="sr">Lucky Shots, photo and video in Portland, Oregon</h1>
 
-  <div class="cat-label" data-cat="portrait">
-    <span class="idx">01 — portraits</span>
-    <h2>Portraits</h2>
-    <p>People, faces, and the stories they carry.</p>
+  <!-- 8 tiles, built from GALLERIES in the script -->
+  <section id="photo" class="tiles" aria-label="Photo"></section>
+
+  <!-- cinematic videos, built from FILMS in the script -->
+  <section id="video" class="films" aria-label="Video"></section>
+
+  <section class="projects reveal" aria-labelledby="projects-h">
+    <h2 class="kicker" id="projects-h">Projects</h2>
+    <div class="proj-row" id="projRow"></div>
+  </section>
+
+  <section id="contact" class="collab">
+    <h2 class="reveal">Want to <em>collaborate?</em></h2>
+    <div class="down" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></div>
+
+    <form id="collabForm" class="reveal">
+      <div class="f">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" autocomplete="name" required>
+      </div>
+      <div class="f">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="f">
+        <label for="f-phone">Phone <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+      </div>
+      <div class="f">
+        <label for="f-when">Date or deadline <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+        <input id="f-when" name="when">
+      </div>
+      <fieldset>
+        <legend>What do you need?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="need" value="Photo"><span>Photo</span></label>
+          <label class="chip"><input type="checkbox" name="need" value="Video"><span>Video</span></label>
+          <label class="chip"><input type="checkbox" name="need" value="Real estate"><span>Real estate</span></label>
+          <label class="chip"><input type="checkbox" name="need" value="Event"><span>Event</span></label>
+          <label class="chip"><input type="checkbox" name="need" value="Something else"><span>Something else</span></label>
+        </div>
+      </fieldset>
+      <div class="f full">
+        <label for="f-msg">Tell me about it</label>
+        <textarea id="f-msg" name="message" rows="4" required></textarea>
+      </div>
+      <div class="send">
+        <button type="submit">Send <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="status" id="formStatus" role="status"></p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="others">
+    <span class="lead">Other sites + skills</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+    <a href="https://revisualmedia.com" target="_blank" rel="noopener">Real estate</a>
+    <a href="#contact">Websites</a>
+    <a href="https://creatorapps.app" target="_blank" rel="noopener">Apps</a>
   </div>
-
-  <figure class="shot" data-cat="portrait">
-    <img loading="lazy"
-      src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=1600&q=80"
-      srcset="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=80 800w,
-              https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=1600&q=80 1600w,
-              https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=2400&q=80 2400w"
-      sizes="100vw" alt="Portrait">
-    <figcaption><div class="ttl">Golden Hour</div><div class="meta">Portland · 2024</div></figcaption>
-  </figure>
-
-  <figure class="shot" data-cat="portrait">
-    <img loading="lazy"
-      src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=1600&q=80"
-      srcset="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=800&q=80 800w,
-              https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=1600&q=80 1600w,
-              https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=2400&q=80 2400w"
-      sizes="100vw" alt="Portrait">
-    <figcaption><div class="ttl">Quiet</div><div class="meta">Studio · 2024</div></figcaption>
-  </figure>
-
-  <div class="cat-label" data-cat="landscape">
-    <span class="idx">02 — landscape</span>
-    <h2>Landscape</h2>
-    <p>The Pacific Northwest and wherever the road goes.</p>
+  <div class="reach">
+    <span>Contact at Revisual Media</span>
+    <a href="mailto:contact@revisualmedia.com">contact@revisualmedia.com</a>
+    <a href="tel:+19714203236">971.420.3236</a>
   </div>
+  <p class="copy">© <span id="yr">2026</span> Lucky Shots · Portland, Oregon</p>
+</footer>
 
-  <figure class="shot" data-cat="landscape">
-    <img loading="lazy"
-      src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&q=80"
-      srcset="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=80 800w,
-              https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&q=80 1600w,
-              https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=2400&q=80 2400w"
-      sizes="100vw" alt="Landscape">
-    <figcaption><div class="ttl">Mountain Light</div><div class="meta">Oregon · 2023</div></figcaption>
-  </figure>
-
-  <figure class="shot" data-cat="landscape">
-    <img loading="lazy"
-      src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&q=80"
-      srcset="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80 800w,
-              https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&q=80 1600w,
-              https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=2400&q=80 2400w"
-      sizes="100vw" alt="Landscape">
-    <figcaption><div class="ttl">Fog Line</div><div class="meta">Columbia Gorge · 2023</div></figcaption>
-  </figure>
-
-  <div class="cat-label" data-cat="event">
-    <span class="idx">03 — events</span>
-    <h2>Events</h2>
-    <p>Festivals, gatherings, and live energy.</p>
+<!-- gallery overlay (one, reused by every tile) -->
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="gTitle" hidden>
+  <div class="g-head">
+    <h2 id="gTitle"></h2>
+    <span class="g-count" id="gCount" aria-live="polite"></span>
+    <button class="g-close" id="gClose" type="button" aria-label="Close gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
-
-  <figure class="shot" data-cat="event">
-    <img loading="lazy"
-      src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=80"
-      srcset="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80 800w,
-              https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=80 1600w,
-              https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=2400&q=80 2400w"
-      sizes="100vw" alt="Event">
-    <figcaption><div class="ttl">Crowd</div><div class="meta">Wasabi Fest · 2024</div></figcaption>
-  </figure>
-
-  <div class="cat-label" data-cat="realestate">
-    <span class="idx">04 — real estate</span>
-    <h2>Real Estate</h2>
-    <p>Listing media and architectural spaces — reVisual Media.</p>
-  </div>
-
-  <figure class="shot" data-cat="realestate">
-    <img loading="lazy"
-      src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80"
-      srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80 800w,
-              https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80 1600w,
-              https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2400&q=80 2400w"
-      sizes="100vw" alt="Interior">
-    <figcaption><div class="ttl">Modern Interior</div><div class="meta">Beaverton · 2024</div></figcaption>
-  </figure>
-
-  <figure class="shot" data-cat="realestate">
-    <img loading="lazy"
-      src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80"
-      srcset="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80 800w,
-              https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80 1600w,
-              https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=2400&q=80 2400w"
-      sizes="100vw" alt="Exterior">
-    <figcaption><div class="ttl">Curb Appeal</div><div class="meta">Portland · 2024</div></figcaption>
-  </figure>
-
+  <div class="g-track" id="gTrack" tabindex="0" aria-label="Photos"></div>
+  <button class="g-nav prev" id="gPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="g-nav next" id="gNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
-
-<!-- ============================================================
-     VIDEO PANEL  — all YouTube. Slides over the whole page when
-     "video" is tapped in the menu; showcases video work on its own.
-     Videos are click-to-load (thumbnail first, player loads on click)
-     so opening the panel is instant.
-
-     >>> HOW TO ADD / CHANGE VIDEOS <<<
-     You don't edit any HTML here. Just edit the VIDEOS list down in
-     the <script> near the bottom of this file. For each video add:
-
-         { id:"YOUTUBE_ID", title:"...", meta:"..." }
-
-     The YouTube ID is the part after "v=" in the watch URL, e.g.
-     youtube.com/watch?v=hLowZaFzKBA  ->  id is  hLowZaFzKBA
-     Thumbnail and embed are generated automatically from the ID.
-     ============================================================ -->
-<div id="videoPanel" role="dialog" aria-modal="true" aria-label="Video work">
-  <div class="vp-head">
-    <div class="vp-title">
-      <span class="idx">SELECTED WORK</span>
-      <h2>Video</h2>
-    </div>
-    <button class="vp-close" id="vpClose" aria-label="Close video panel">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </div>
-  <p class="vp-sub">Direction, cinematography, and edit. Click any frame to play.</p>
-  <div class="vp-grid" id="video-wrap">
-    <!-- video items are generated from the VIDEOS list in the script below -->
-  </div>
-</div>
-
-<!-- ============================================================
-     CONTACT
-     ============================================================ -->
-<section id="contact">
-  <h2>Let's work together</h2>
-  <p>Available for shoots, events, listings, and collaborations around Portland and beyond.</p>
-  <a href="mailto:hello@revisualmedia.com" class="mail">hello@revisualmedia.com</a>
-  <div class="socials">
-    <a href="https://www.instagram.com/luckyshot.ph" target="_blank" rel="noopener" class="soc" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-    <a href="https://www.tiktok.com/@g.imlucky" target="_blank" rel="noopener" class="soc" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.1-2.82h-3.13v12.6a2.54 2.54 0 1 1-2.54-2.54c.27 0 .53.04.78.12V7.94a5.7 5.7 0 0 0-.78-.06A5.66 5.66 0 1 0 15.5 13.5V8.9a7.3 7.3 0 0 0 4.3 1.38V7.15a4.28 4.28 0 0 1-3.2-1.33z"/></svg></a>
-    <a href="https://www.youtube.com/@luckylivin" target="_blank" rel="noopener" class="soc" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.4-.43-5.02a2.6 2.6 0 0 0-1.83-1.84C19.12 4.7 12 4.7 12 4.7s-7.12 0-8.74.44A2.6 2.6 0 0 0 1.43 6.98 27.3 27.3 0 0 0 1 12a27.3 27.3 0 0 0 .43 5.02 2.6 2.6 0 0 0 1.83 1.84c1.62.44 8.74.44 8.74.44s7.12 0 8.74-.44a2.6 2.6 0 0 0 1.83-1.84C23 15.4 23 12 23 12zM9.75 15.5v-7l6 3.5z"/></svg></a>
-  </div>
-</section>
-
-<footer>© <span id="yr"></span> Lucky Shots · Portland, Oregon</footer>
 
 <script>
-  document.getElementById('yr').textContent=new Date().getFullYear();
+/* =====================================================================
+   EDIT HERE. Everything on the page comes from these three lists.
 
-  /* ---- fade images in as they load ---- */
-  document.querySelectorAll('figure.shot img').forEach(img=>{
-    if(img.complete) img.classList.add('loaded');
-    else img.addEventListener('load',()=>img.classList.add('loaded'));
-  });
+   Photos: each entry is either an image path like "photos/food/01.jpg"
+   (drop the files next to index.html) or a full https:// link.
+   The long numbers that are there now are Unsplash placeholders.
+   The FIRST photo in each list is the tile's cover.
+   ===================================================================== */
+const GALLERIES = [
+  { title:'Portraits', photos:['1438761681033-6461ffad8d80','1494790108377-be9c29b29330','1500648767791-00dcc994a43e','1534528741775-53994a69daeb','1507003211169-0a1dd7228f2d','1544005313-94ddf0286df2','1506794778202-cad84cf45f1d','1531746020798-e6953c6e8e04','1492562080023-ab3db95bfbce','1517841905240-472988babdf9'] },
+  { title:'Weddings', photos:['1511285560929-80b456fea0bc','1519741497674-611481863552','1465495976277-4387d4b0b4c6','1606800052052-a08af7148866','1520854221256-17451cc331bf','1523438885200-e635ba2c371e','1469371670807-013ccf25f16a','1522673607200-164d1b6ce486'] },
+  { title:'Events', photos:['1470229722913-7c0e2dbbafd3','1492684223066-81342ee5ff30','1540575467063-178a50c2df87','1514525253161-7a46d19cd819','1501281668745-f7f57925c3b4','1505236858219-8359eb29e329','1511578314322-379afb476865','1459749411175-04bf5292ceea'] },
+  { title:'Real Estate', photos:['1600585154340-be6161a56a0c','1512917774080-9991f1c4c750','1600596542815-ffad4c1539a9','1600607687939-ce8a6c25118c','1600566753190-17f0baa2a6c3','1564013799919-ab600027ffc6','1502672260266-1c1ef2d93688','1484154218962-a197022b5858','1493809842364-78817add7ffb'] },
+  { title:'Food', photos:['1504674900247-0877df9cc836','1546069901-ba9599a7e63c','1565299624946-b28f40a0ae38','1540189549336-e6e99c3679fe','1567620905732-2d1ec7ab7445','1482049016688-2d3e1b311543','1476224203421-9ac39bcb3327','1414235077428-338989a2e8c0'] },
+  { title:'Product', photos:['1542291026-7eec264c27ff','1523275335684-37898b6baf30','1505740420928-5e560c06d30e','1526170375885-4d8ecf77b99f','1572635196237-14b3f281503f','1560343090-f0409e92791a','1491553895911-0055eca6402d'] },
+  { title:'Landscape', photos:['1501785888041-af3ef285b470','1469474968028-56623f02e42e','1470071459604-3b5ec3a7fe05','1506905925346-21bda4d32df4','1441974231531-c6227db76b6e','1447752875215-b2761acb3c5d','1472214103451-9374bd1c798e','1464822759023-fed622ff2c3b','1500530855697-b586d89ba3ee','1433086966358-54859d0ed716'] },
+  { title:'City', photos:['1519501025264-65ba15a82390','1449824913935-59a10b8d2000','1477959858617-67f85cf4f1df','1480714378408-67cf0d13bc1b','1514565131-fce0801e5785','1444723121867-7a241cacace9','1496442226666-8d4d0e62e6e9'] },
+];
 
-  /* ---- category filtering ---- */
-  const items=[...document.querySelectorAll('[data-cat]')];
-  function applyFilter(cat){
-    items.forEach(el=>{
-      el.classList.toggle('hide', cat!=='all' && el.dataset.cat!==cat);
+/* Videos. youtube: the id from a YouTube link (youtube.com/watch?v=THIS_PART).
+   loop: optional short muted .mp4 that plays silently in the tile.
+   A tile with no youtube id shows no play button. */
+const FILMS = [
+  { title:'Food',   note:'', poster:'1414235077428-338989a2e8c0', youtube:'', loop:'' },
+  { title:'Events', note:'', poster:'1501281668745-f7f57925c3b4', youtube:'', loop:'' },
+];
+
+const PROJECTS = [
+  { title:'Wise Hearts Connect', what:'Video series',
+    text:'Face reading lessons filmed for a Portland acupuncture and wellness practice.',
+    img:'https://i.ytimg.com/vi/hLowZaFzKBA/maxresdefault.jpg', pos:'4% 50%', href:'https://www.youtube.com/watch?v=hLowZaFzKBA', cta:'Watch' },
+  { title:'Revisual Media', what:'Real estate',
+    text:'Listing photos, drone and 3D virtual tours for agents and property managers.',
+    img:'https://revisualmedia.com/images/home/photography-card.jpg', href:'https://revisualmedia.com', cta:'Visit' },
+  { title:'Your project', what:'Open',
+    text:'Have something to shoot? Tell me about it below and I will get back to you.',
+    img:'1526170375885-4d8ecf77b99f', href:'#contact', cta:'Start' },
+];
+
+const SEND_TO = 'contact@revisualmedia.com';
+/* ============================ end of edit area ============================ */
+
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const PH = /^\d{9,}-[0-9a-f]{6,}$/;                    // an Unsplash placeholder id
+const ux = (id, q) => `https://images.unsplash.com/photo-${id}?auto=format&q=72&${q}`;
+const sq  = (p, w) => PH.test(p) ? ux(p, `fit=crop&w=${w}&h=${w}`) : p;
+const big = (p, w) => PH.test(p) ? ux(p, `fit=max&w=${w}`) : p;
+const srcset = (fn, p, ws) => PH.test(p) ? ws.map(w => `${fn(p, w)} ${w}w`).join(', ') : '';
+const icon = d => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>`;
+
+function picture(fn, p, w, ws, sizes, alt = '') {
+  const im = new Image();
+  im.alt = alt; im.decoding = 'async';
+  im.onload = () => im.classList.add('in');
+  const ss = srcset(fn, p, ws);
+  if (ss) { im.sizes = sizes; im.srcset = ss; }
+  im.src = fn(p, w);
+  return im;
+}
+
+/* ---------- tiles ---------- */
+const tilesEl = $('#photo');
+GALLERIES.forEach((g, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'tile'; b.style.setProperty('--i', i);
+  b.setAttribute('aria-label', `${g.title}, ${g.photos.length} photos`);
+  b.append(picture(sq, g.photos[0], 700, [400, 700, 1000], '(max-width:820px) 50vw, 25vw'));
+  const label = document.createElement('span');
+  label.className = 'label';
+  label.innerHTML = `<b></b><small>${g.photos.length} photos ↗</small>`;
+  label.querySelector('b').textContent = g.title;
+  b.append(label);
+  b.addEventListener('click', () => openGallery(i, b));
+  b.addEventListener('pointerenter', () => g.photos.slice(0, 2).forEach(p => { new Image().src = big(p, 1500); }), { once: true });
+  tilesEl.append(b);
+});
+
+/* ---------- films ---------- */
+const filmsEl = $('#video');
+const filmIO = 'IntersectionObserver' in window
+  ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)), { threshold: 0.05 })
+  : null;
+FILMS.forEach(f => {
+  const el = document.createElement('div');
+  el.className = 'film reveal';
+  const poster = picture(big, f.poster, 1800, [1000, 1800, 2600], '100vw');
+  poster.classList.add('poster');
+  el.append(poster);
+  if (f.loop) {
+    const v = document.createElement('video');
+    Object.assign(v, { muted: true, loop: true, autoplay: true, playsInline: true, preload: 'metadata', src: f.loop });
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.className = 'poster in';
+    el.append(v);
+  }
+  const tag = document.createElement('div');
+  tag.className = 'tag';
+  tag.textContent = f.title;
+  if (f.note) { const s = document.createElement('small'); s.textContent = f.note; tag.append(s); }
+  el.append(tag);
+  if (f.youtube) {
+    const play = document.createElement('button');
+    play.type = 'button'; play.className = 'play';
+    play.setAttribute('aria-label', `Play ${f.title}`);
+    play.innerHTML = icon('<path d="M7 4.5v15l13-7.5z"/>');
+    play.addEventListener('click', () => {
+      el.classList.add('playing');
+      const fr = document.createElement('iframe');
+      fr.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.youtube)}?autoplay=1&rel=0&playsinline=1`;
+      fr.title = f.title;
+      fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      fr.allowFullscreen = true;
+      el.append(fr); play.remove();
     });
-    document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===cat));
-    window.scrollTo({top:0,behavior:'smooth'});
+    el.append(play);
   }
-  document.querySelectorAll('[data-filter]').forEach(btn=>{
-    btn.addEventListener('click',()=>{applyFilter(btn.dataset.filter);closeDrawer();});
+  filmsEl.append(el);
+  filmIO && filmIO.observe(el);
+});
+
+/* ---------- projects ---------- */
+const projRow = $('#projRow');
+PROJECTS.forEach(p => {
+  const art = document.createElement('article');
+  art.className = 'proj';
+  const external = /^https?:/.test(p.href);
+  art.innerHTML = `<a href="${p.href}"${external ? ' target="_blank" rel="noopener"' : ''}>
+      <div class="pic"></div>
+      <div><h3></h3><p class="what"></p><p class="txt"></p><span class="more">${p.cta || 'View'} <i>→</i></span></div>
+    </a>`;
+  const pic = picture(sq, p.img, 600, [400, 600, 900], '(max-width:1050px) 220px, 15vw');
+  if (p.pos) pic.style.objectPosition = p.pos;   // which part of the picture to keep in the crop
+  art.querySelector('.pic').append(pic);
+  art.querySelector('h3').textContent = p.title;
+  art.querySelector('.what').textContent = p.what;
+  art.querySelector('.txt').textContent = p.text;
+  projRow.append(art);
+});
+
+/* ---------- reveal on scroll ---------- */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('seen'));
+}
+
+/* ---------- gallery: the tile grows into the overlay ---------- */
+const sheet = $('#sheet'), scrim = $('#scrim'), track = $('#gTrack');
+const countEl = $('#gCount'), titleEl = $('#gTitle');
+const prevB = $('#gPrev'), nextB = $('#gNext'), closeB = $('#gClose');
+let cur = null;
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+const box = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+
+function lock(on) {
+  const sw = innerWidth - document.documentElement.clientWidth;
+  document.documentElement.style.overflow = on ? 'hidden' : '';
+  document.body.style.paddingRight = on && sw > 0 ? sw + 'px' : '';
+}
+function makeFly(src) {
+  const f = new Image();
+  f.className = 'fly'; f.alt = ''; f.src = src;
+  document.body.append(f);
+  return f;
+}
+function sheetRadius() { return getComputedStyle(sheet).borderTopLeftRadius || '0px'; }
+
+function openGallery(i, tile) {
+  if (cur) return;
+  const g = GALLERIES[i];
+  cur = { i, tile, idx: 0 };
+  titleEl.textContent = g.title;
+  track.innerHTML = '';
+  g.photos.forEach((p, n) => {
+    const s = document.createElement('div');
+    s.className = 'slide';
+    s.setAttribute('role', 'group');
+    s.setAttribute('aria-label', `${n + 1} of ${g.photos.length}`);
+    const im = picture(big, p, 1500, [900, 1500, 2200], '90vw', `${g.title} ${n + 1}`);
+    if (n > 1) im.loading = 'lazy';
+    s.append(im);
+    track.append(s);
   });
+  lock(true);
+  scrim.hidden = false; sheet.hidden = false;
+  track.scrollLeft = 0; update();
+  requestAnimationFrame(() => scrim.classList.add('on'));
 
-  /* ---- mobile drawer ---- */
-  const burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
-  function closeDrawer(){burger.classList.remove('open');drawer.classList.remove('open');burger.setAttribute('aria-expanded','false');}
-  burger.addEventListener('click',()=>{
-    const open=drawer.classList.toggle('open');
-    burger.classList.toggle('open',open);
-    burger.setAttribute('aria-expanded',open);
-  });
-  // close drawer when tapping any link or button inside it
-  drawer.querySelectorAll('a,button').forEach(el=>el.addEventListener('click',closeDrawer));
+  if (reduce.matches || !sheet.animate) { closeB.focus({ preventScroll: true }); return; }
 
-  /* ---- hide nav on scroll down, show on scroll up ---- */
-  let lastY=0;const nav=document.getElementById('nav');
-  addEventListener('scroll',()=>{
-    const y=window.scrollY;
-    if(y>lastY && y>300 && !drawer.classList.contains('open')) nav.classList.add('hidden');
-    else nav.classList.remove('hidden');
-    lastY=y;
-  },{passive:true});
+  const tImg = tile.querySelector('img');
+  const from = tile.getBoundingClientRect(), to = sheet.getBoundingClientRect();
+  const fly = makeFly(tImg.currentSrc || tImg.src);
+  tile.style.visibility = 'hidden';
+  sheet.style.opacity = '0';
+  fly.animate([
+    { ...box(from), borderRadius: '10px', filter: 'brightness(1)' },
+    { ...box(to), borderRadius: sheetRadius(), filter: 'brightness(.3)' }
+  ], { duration: 640, easing: EASE, fill: 'forwards' }).onfinish = () => {
+    sheet.style.opacity = '';
+    fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-out', fill: 'forwards' }).onfinish = () => fly.remove();
+    closeB.focus({ preventScroll: true });
+  };
+}
 
-  /* ---- video panel: slide over / close ---- */
-  const panel=document.getElementById('videoPanel');
-  const vidBtns=document.querySelectorAll('[data-openvideo]');
-  function openVideo(){
-    panel.classList.add('open');
-    document.body.classList.add('panel-open');
-    vidBtns.forEach(b=>b.classList.add('active'));
-    panel.scrollTop=0;
+function closeGallery() {
+  if (!cur || cur.closing) return;
+  cur.closing = true;
+  const tile = cur.tile;
+  const done = () => {
+    sheet.hidden = true; scrim.hidden = true;
+    sheet.style.opacity = '';
+    tile.style.visibility = '';
+    track.innerHTML = '';
+    lock(false);
+    cur = null;
+    tile.focus({ preventScroll: true });
+  };
+  scrim.classList.remove('on');
+  if (reduce.matches || !sheet.animate) { setTimeout(done, 10); return; }
+
+  const tImg = tile.querySelector('img');
+  const from = sheet.getBoundingClientRect(), to = tile.getBoundingClientRect();
+  const r = sheetRadius();
+  const fly = makeFly(tImg.currentSrc || tImg.src);
+  const start = { ...box(from), borderRadius: r, filter: 'brightness(.3)' };
+  fly.animate([{ ...start, opacity: 0 }, { ...start, opacity: 1 }], { duration: 200, easing: 'ease-out', fill: 'forwards' }).onfinish = () => {
+    sheet.style.opacity = '0';
+    fly.animate([
+      { ...start, opacity: 1 },
+      { ...box(to), borderRadius: '10px', filter: 'brightness(1)', opacity: 1 }
+    ], { duration: 560, easing: EASE, fill: 'forwards' }).onfinish = () => { fly.remove(); done(); };
+  };
+}
+
+function update() {
+  if (!cur) return;
+  const n = track.children.length;
+  const idx = Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+  cur.idx = idx;
+  countEl.textContent = `${idx + 1} / ${n}`;
+  prevB.disabled = idx === 0;
+  nextB.disabled = idx === n - 1;
+}
+function go(d) { track.scrollBy({ left: d * track.clientWidth, behavior: reduce.matches ? 'auto' : 'smooth' }); }
+
+let raf = 0;
+track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+prevB.addEventListener('click', () => go(-1));
+nextB.addEventListener('click', () => go(1));
+closeB.addEventListener('click', closeGallery);
+scrim.addEventListener('click', closeGallery);
+track.addEventListener('click', e => { if (e.target.classList.contains('slide')) closeGallery(); });
+document.addEventListener('keydown', e => {
+  if (!cur) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeGallery(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  else if (e.key === 'Tab') {
+    const f = [...sheet.querySelectorAll('button:not([disabled]),[tabindex="0"]')].filter(el => el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
-  function closeVideo(){
-    panel.classList.remove('open');
-    document.body.classList.remove('panel-open');
-    vidBtns.forEach(b=>b.classList.remove('active'));
-  }
-  vidBtns.forEach(b=>b.addEventListener('click',openVideo));
-  document.getElementById('vpClose').addEventListener('click',closeVideo);
-  // close on Escape
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closeVideo();});
+});
 
-  /* ============================================================
-     YOUR VIDEOS  — edit this list, nothing else.
-     id    = YouTube video ID (the part after v= in the URL)
-     title = shown over the thumbnail
-     meta  = small label under the title
-     ============================================================ */
-  const VIDEOS=[
-    { id:"hLowZaFzKBA", title:"Wise Hearts Connect", meta:"Wellness · Documentary" },
-    // { id:"PASTE_ID_HERE", title:"Another Project", meta:"Category · 2025" },
-    // add as many as you like, one line each
-  ];
+/* ---------- collaborate form: opens an email with everything filled in ---------- */
+const form = $('#collabForm'), statusEl = $('#formStatus');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(form);
+  const name = (d.get('name') || '').trim();
+  const needs = d.getAll('need').join(', ');
+  const lines = [`Name: ${name}`, `Email: ${d.get('email')}`];
+  if (d.get('phone')) lines.push(`Phone: ${d.get('phone')}`);
+  if (d.get('when')) lines.push(`Date or deadline: ${d.get('when')}`);
+  if (needs) lines.push(`Looking for: ${needs}`);
+  lines.push('', d.get('message') || '');
+  const subject = `Lucky Shots: ${needs || 'new project'} from ${name}`;
+  location.href = `mailto:${SEND_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  statusEl.innerHTML = 'Your email app should open with this filled in. If it doesn’t, email <a href="mailto:' + SEND_TO + '"><u>' + SEND_TO + '</u></a> or text <a href="tel:+19714203236"><u>971.420.3236</u></a>.';
+});
 
-  /* build the video facades (thumbnail + play button); player loads on click */
-  const vw=document.getElementById('video-wrap');
-  VIDEOS.forEach(v=>{
-    const item=document.createElement('div');
-    item.className='video-item';
-    const facade=document.createElement('div');
-    facade.className='video-facade';
-    facade.innerHTML=
-      '<img loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/maxresdefault.jpg" '+
-        'onerror="this.src=\'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg\'" alt="'+v.title+'">'+
-      '<div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>'+
-      '<div class="vid-cap"><div class="ttl">'+v.title+'</div><div class="meta">'+v.meta+'</div></div>';
-    facade.addEventListener('click',()=>{
-      const iframe=document.createElement('iframe');
-      iframe.src='https://www.youtube.com/embed/'+v.id+'?autoplay=1&rel=0';
-      iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen=true;
-      facade.replaceWith(iframe);
-    });
-    item.appendChild(facade);
-    vw.appendChild(item);
-  });
+$('#yr').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
