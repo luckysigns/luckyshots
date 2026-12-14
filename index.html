@@ -33,6 +33,7 @@
   :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   #photo,#video,#contact{scroll-margin-top:var(--bar)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  [hidden]{display:none!important}
 
   /* ============ TOP BAR: name, number, photo + video. Nothing else. ============ */
   .bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);
@@ -109,92 +110,54 @@
   .film.playing::after{display:none}
   .film iframe{position:absolute;inset:0;z-index:3;width:100%;height:100%;border:0}
 
-  /* ============ PROJECTS: big editorial rows, picture and write-up side by side ============ */
-  .projects{padding:clamp(84px,11vw,160px) var(--pad) clamp(70px,9vw,130px)}
-  .pj-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:clamp(40px,6vw,90px)}
-  .pj-head h2{font-size:clamp(2.8rem,7vw,6rem);font-weight:500;letter-spacing:-.05em;line-height:.88}
-  .pj-head p{color:var(--dim);font-size:.95rem}
-  .pj-list{display:grid;gap:clamp(64px,9vw,140px)}
-  .js .pj.reveal{opacity:1;transform:none}
-  .pj-link{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(26px,4.5vw,72px);align-items:center}
-  .pj:nth-child(even) .pj-link{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-  .pj:nth-child(even) .pj-pic{order:2}
-  .pj-pic{position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:#e3e1da;clip-path:inset(0 round 16px);transition:clip-path 1.3s var(--ease)}
-  .js .pj:not(.seen) .pj-pic{clip-path:inset(12% 7% 12% 7% round 16px)}
-  .pj-pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s var(--ease)}
-  .pj.seen .pj-pic img{transform:scale(1)}
-  .pj.seen .pj-link:hover .pj-pic img{transform:scale(1.05)}
-  .pj-tag{position:absolute;left:16px;bottom:16px;padding:9px 16px;border-radius:100px;background:rgba(255,255,255,.92);font-size:.88rem;font-weight:500;
-    opacity:0;transform:translateY(8px);transition:opacity .35s,transform .5s var(--ease)}
-  .pj-link:hover .pj-tag{opacity:1;transform:none}
-  .pj-txt{transition:opacity .9s ease .2s,transform 1s var(--ease) .2s}
-  .js .pj:not(.seen) .pj-txt{opacity:0;transform:translateY(24px)}
-  .pj-meta{display:flex;align-items:center;gap:14px;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-  .pj-meta b{font-weight:500;color:var(--ink);letter-spacing:.04em;font-variant-numeric:tabular-nums}
-  .pj-meta::before{content:"";order:1;flex:0 0 38px;height:1px;background:var(--faint)}
-  .pj-meta span{order:2}
-  .pj h3{margin-top:18px;font-size:clamp(2rem,3.6vw,3.2rem);font-weight:500;letter-spacing:-.035em;line-height:1}
-  .pj-desc{margin-top:18px;max-width:34ch;font-size:clamp(1rem,1.2vw,1.1rem);line-height:1.55;color:#4a4945}
-  .pj-go{margin-top:28px;display:inline-flex;align-items:center;gap:14px;font-weight:500}
-  .pj-go i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);transition:background .3s,color .3s,transform .55s var(--ease)}
-  .pj-go svg{width:18px}
-  .pj-link:hover .pj-go i{background:var(--ink);color:#fff;transform:rotate(-45deg)}
-  .pj-link[href^="#"]:hover .pj-go i{transform:rotate(90deg)}
-  /* an open slot, for the next project */
-  .pj-pic.empty{display:grid;place-items:center;background:transparent;border:1.5px dashed #c9c6bd}
-  .pj-pic.empty span{display:grid;justify-items:center;gap:14px;color:var(--dim);font-size:1.02rem}
-  .pj-pic.empty i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;border:1.5px dashed #b4b1a7;font-style:normal;font-size:1.7rem;font-weight:300;transition:transform .7s var(--ease)}
-  .pj-link:hover .pj-pic.empty i{transform:rotate(90deg)}
-  @media (max-width:820px){
-    .pj-link,.pj:nth-child(even) .pj-link{grid-template-columns:1fr;gap:22px}
-    .pj:nth-child(even) .pj-pic{order:0}
-  }
-
-  /* ============ WANT TO COLLABORATE: a fill-in-the-blanks note on white ============ */
+  /* ============ WANT TO COLLABORATE: a simple, clean form on white ============ */
   .collab{background:#fff;padding:clamp(80px,11vw,150px) var(--pad) clamp(70px,9vw,120px)}
-  .paper{max-width:1000px;margin:0 auto;--pen:#2344d6;--blank:#d4d1c9}
-  .paper h2{font-size:clamp(1.45rem,2.4vw,1.9rem);font-weight:500;letter-spacing:-.015em;line-height:1.2}
-  .paper .intro{margin-top:6px;color:var(--dim);font-size:1rem}
-  .libs{margin-top:clamp(30px,4.5vw,56px)}
-  .lib{font-size:clamp(1.35rem,2.7vw,2.25rem);line-height:1.85;letter-spacing:-.02em}
-  .blank{font:inherit;letter-spacing:inherit;color:var(--pen);background:transparent;border:0;border-bottom:2px dashed var(--blank);border-radius:0;
-    padding:0 .08em;margin:0 .06em;outline:none;min-width:3ch;max-width:100%;transition:border-color .2s;-webkit-appearance:none;appearance:none}
-  .blank::placeholder{color:#c3c0b8;font-style:italic}
-  .blank:not(:placeholder-shown){border-bottom-style:solid;border-bottom-color:rgba(35,68,214,.28)}
-  .blank:focus{border-bottom:2px solid var(--pen)}
-  .hint{font-size:.5em;color:var(--faint);letter-spacing:0;white-space:nowrap;vertical-align:middle}
-  .circ{position:relative;display:inline-block;cursor:pointer;padding:0 .2em;margin:0 -.16em 0 0;white-space:nowrap}
-  .circ input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-  .circ .w{position:relative;transition:color .25s}
-  .circ svg{position:absolute;left:calc(-.5em - 3%);top:-.2em;width:calc(106% + 1em);height:calc(100% + .42em);overflow:visible;pointer-events:none}
-  .circ:nth-of-type(even) svg{transform:scaleX(-1) rotate(-2deg)}
-  .circ path{fill:none;stroke:var(--pen);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 1.6;stroke-dashoffset:1.3;transition:stroke-dashoffset .6s var(--ease)}
-  .circ input:checked + .w path{stroke-dashoffset:0}
-  .circ input:checked + .w,.circ:hover .w{color:var(--pen)}
-  .circ input:focus-visible + .w{outline:2px dashed var(--pen);outline-offset:6px;border-radius:6px}
-  .ruled{display:block;width:100%;margin-top:.3em;font:inherit;font-size:clamp(1.1rem,1.9vw,1.45rem);letter-spacing:-.01em;color:var(--pen);border:0;border-radius:0;outline:none;resize:vertical;padding:0;
-    --lh:2.05em;--rule:#e2dfd8;line-height:var(--lh);min-height:calc(var(--lh) * 4 + 2px);
-    background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px),var(--rule) var(--lh));background-attachment:local}
-  .ruled:focus{--rule:rgba(35,68,214,.3)}
-  .ruled::placeholder{color:#c3c0b8;font-style:italic}
+  .collab-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,110px);align-items:start}
+  @media (max-width:900px){.collab-grid{grid-template-columns:1fr}}
+  .collab-intro h2{font-size:clamp(2.2rem,4.6vw,3.8rem);font-weight:500;letter-spacing:-.04em;line-height:1}
+  .collab-intro p{margin-top:18px;max-width:30ch;color:var(--dim);font-size:1.06rem;line-height:1.55}
+  .cf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.cf{grid-template-columns:1fr}}
+  .cf .wide{grid-column:1/-1}
+  /* fields: soft boxes, the label lifts when you type */
+  .fld{position:relative}
+  .fld input,.fld textarea{display:block;width:100%;font:inherit;font-size:1.02rem;color:var(--ink);background:#f4f3ef;border:1px solid transparent;border-radius:14px;
+    padding:26px 18px 10px;outline:none;transition:background .2s,border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+  .fld textarea{min-height:170px;resize:vertical;line-height:1.55}
+  .fld label{position:absolute;left:19px;top:18px;color:var(--dim);font-size:1rem;pointer-events:none;transform-origin:0 0;transition:transform .2s var(--ease),color .2s}
+  .fld input:focus,.fld textarea:focus{background:#fff;border-color:var(--ink);box-shadow:0 0 0 4px rgba(18,18,18,.06)}
+  .fld input:focus + label,.fld textarea:focus + label,
+  .fld input:not(:placeholder-shown) + label,.fld textarea:not(:placeholder-shown) + label{transform:translateY(-9px) scale(.78)}
+  .fld input:not(:placeholder-shown),.fld textarea:not(:placeholder-shown){background:#fff;border-color:var(--line)}
+  .fld .opt{color:var(--faint)}
+  .needs{padding:6px 2px 4px}
+  .needs-lbl{display:block;font-size:.95rem;color:var(--dim);margin-bottom:12px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{position:relative}
+  .pill input{position:absolute;opacity:0;pointer-events:none}
+  .pill span{display:inline-flex;align-items:center;gap:7px;padding:10px 17px;border:1px solid var(--line);border-radius:100px;font-size:.95rem;cursor:pointer;
+    transition:background .2s,color .2s,border-color .2s}
+  .pill span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--faint);transition:background .2s}
+  .pill span:hover{border-color:var(--ink)}
+  .pill input:checked + span{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pill input:checked + span::before{background:#fff}
+  .pill input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-  .measure{position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre}
-  .sf-foot{display:flex;align-items:center;flex-wrap:wrap;gap:14px 26px;margin-top:clamp(28px,4vw,44px)}
-  .sf-foot button{display:inline-flex;align-items:center;gap:12px;padding:17px 30px;border-radius:100px;background:var(--ink);color:#fff;font-size:1.05rem;font-weight:500;overflow:visible;transition:background .25s}
-  .sf-foot button:hover{background:var(--pen)}
-  .sf-foot button:disabled{cursor:default}
-  .sf-foot button svg{width:19px;transition:transform .45s var(--ease)}
-  .sf-foot button:hover svg{transform:translate(3px,-3px) rotate(-8deg)}
-  .sf-foot button.flying svg{animation:fly 1s var(--ease) forwards}
-  @keyframes fly{35%{transform:translate(-5px,3px) rotate(5deg)}100%{transform:translate(200px,-150px) rotate(-18deg);opacity:0}}
-  .sf-foot .alt{color:var(--dim);font-size:.95rem}
-  .sf-foot .alt a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-  .status{width:100%;font-size:.95rem;color:var(--dim)}
+  .cf-foot{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:8px}
+  .cf-foot button{display:inline-flex;align-items:center;gap:12px;padding:17px 30px;border-radius:100px;background:var(--ink);color:#fff;font-size:1.02rem;font-weight:500;
+    transition:transform .3s var(--ease),opacity .2s}
+  .cf-foot button:hover{transform:translateY(-2px)}
+  .cf-foot button:disabled{opacity:.6;transform:none;cursor:default}
+  .cf-foot button svg{width:17px;transition:transform .35s var(--ease)}
+  .cf-foot button:hover svg{transform:translateX(3px)}
+  .cf-foot .alt{color:var(--dim);font-size:.94rem}
+  .cf-foot .alt a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .status{width:100%;font-size:.94rem;color:var(--dim)}
   .status.err{color:#a3321f}
-  .sent{margin-top:clamp(30px,4.5vw,56px)}
-  .sent p{font-size:clamp(1.35rem,2.7vw,2.25rem);line-height:1.5;letter-spacing:-.02em;max-width:32ch}
-  .sent em{font-style:normal;color:var(--pen)}
-  .sent button{margin-top:18px;color:var(--dim);text-decoration:underline;text-underline-offset:3px;font-size:.95rem}
+  .sent{padding:34px 30px;border-radius:18px;background:#f4f3ef}
+  .sent b{display:block;font-size:1.4rem;font-weight:500;letter-spacing:-.02em}
+  .sent p{margin-top:8px;color:var(--dim)}
+  .sent button{margin-top:16px;text-decoration:underline;text-underline-offset:3px;font-size:.95rem}
 
   /* ============ FOOTER: other sites left, email + number bottom right ============ */
   footer{background:#fff;padding:26px var(--pad) calc(28px + env(safe-area-inset-bottom));
@@ -269,36 +232,43 @@
   <!-- cinematic videos, built from FILMS in the script -->
   <section id="video" class="films" aria-label="Video"></section>
 
-  <section class="projects" aria-labelledby="projects-h">
-    <div class="pj-head reveal"><h2 id="projects-h">Projects</h2><p>Selected work</p></div>
-    <div class="pj-list" id="projRow"></div>
-  </section>
-
   <section id="contact" class="collab">
-    <div class="paper">
-      <h2 class="reveal">Want to collaborate?</h2>
-      <p class="intro reveal">Fill in the blanks and it comes straight to me.</p>
+    <div class="collab-grid">
+      <div class="collab-intro reveal">
+        <h2>Want to collaborate?</h2>
+        <p>Tell me a little about what you have in mind and I’ll get back to you.</p>
+      </div>
 
-      <form id="collabForm" class="libs reveal">
-        <p class="lib">Hi Lucky, my name is <input class="blank" name="name" placeholder="your name" aria-label="Your name" autocomplete="name" maxlength="120" required>.</p>
-        <p class="lib">I’d love some help with
-          <span role="group" aria-label="What do you need? Choose any"><label class="circ"><input type="checkbox" name="need" value="Photo"><span class="w">photo</span></label>, <label class="circ"><input type="checkbox" name="need" value="Video"><span class="w">video</span></label>, <label class="circ"><input type="checkbox" name="need" value="Real estate"><span class="w">real estate</span></label>, <label class="circ"><input type="checkbox" name="need" value="Event"><span class="w">an event</span></label> or <label class="circ"><input type="checkbox" name="need" value="Something else"><span class="w">something else</span></label></span>
-          <span class="hint">(circle any)</span>.</p>
-        <p class="lib">It’s happening <input class="blank" name="when" placeholder="a date, or whenever" aria-label="Date or deadline (optional)" maxlength="120">.</p>
-        <p class="lib">You can reach me at <input class="blank" type="email" name="email" placeholder="your email" aria-label="Your email" autocomplete="email" maxlength="200" required> or <input class="blank" type="tel" name="phone" placeholder="phone (optional)" aria-label="Phone (optional)" autocomplete="tel" maxlength="40">.</p>
-        <p class="lib">Here’s the idea:</p>
-        <textarea class="ruled" name="message" rows="4" placeholder="Tell me about it…" aria-label="Tell me about it" maxlength="5000" required></textarea>
-        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="sf-foot">
-          <button type="submit"><span class="btn-text">Send it</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button>
-          <p class="alt">or send an email to <a href="mailto:contact@revisualmedia.com">contact@revisualmedia.com</a></p>
-          <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+      <div class="reveal">
+        <form id="collabForm" class="cf">
+          <div class="fld"><input id="f-name" name="name" placeholder=" " autocomplete="name" maxlength="120" required><label for="f-name">Name</label></div>
+          <div class="fld"><input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" maxlength="200" required><label for="f-email">Email</label></div>
+          <div class="fld"><input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" maxlength="40"><label for="f-phone">Phone <span class="opt">(optional)</span></label></div>
+          <div class="fld"><input id="f-when" name="when" placeholder=" " maxlength="120"><label for="f-when">Date or deadline <span class="opt">(optional)</span></label></div>
+          <div class="needs wide" role="group" aria-labelledby="needs-lbl">
+            <span class="needs-lbl" id="needs-lbl">What do you need?</span>
+            <div class="pills">
+              <label class="pill"><input type="checkbox" name="need" value="Photo"><span>Photo</span></label>
+              <label class="pill"><input type="checkbox" name="need" value="Video"><span>Video</span></label>
+              <label class="pill"><input type="checkbox" name="need" value="Real estate"><span>Real estate</span></label>
+              <label class="pill"><input type="checkbox" name="need" value="Event"><span>Event</span></label>
+              <label class="pill"><input type="checkbox" name="need" value="Something else"><span>Something else</span></label>
+            </div>
+          </div>
+          <div class="fld wide"><textarea id="f-msg" name="message" placeholder=" " maxlength="5000" required></textarea><label for="f-msg">Tell me about the project</label></div>
+          <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="cf-foot wide">
+            <button type="submit"><span class="btn-text">Send message</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="alt">or email <a href="mailto:contact@revisualmedia.com">contact@revisualmedia.com</a></p>
+            <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="sent" id="formSent" hidden>
+          <b>Thanks, <span data-name></span>.</b>
+          <p>Your message is on its way. I’ll get back to you at <span data-email></span>.</p>
+          <button type="button" id="sendAnother">Send another</button>
         </div>
-      </form>
-
-      <div class="sent" id="formSent" hidden>
-        <p>Sent. Thanks, <em data-name></em>. I’ll get back to you at <em data-email></em>.</p>
-        <button type="button" id="sendAnother">Send another</button>
       </div>
     </div>
   </section>
@@ -334,7 +304,7 @@
 
 <script>
 /* =====================================================================
-   EDIT HERE. Everything on the page comes from these three lists.
+   EDIT HERE. The photos and videos come from these two lists.
 
    Photos: each entry is either an image path like "photos/food/01.jpg"
    (drop the files next to index.html) or a full https:// link.
@@ -358,20 +328,6 @@ const GALLERIES = [
 const FILMS = [
   { title:'Food',   note:'', poster:'1414235077428-338989a2e8c0', youtube:'', loop:'' },
   { title:'Events', note:'', poster:'1501281668745-f7f57925c3b4', youtube:'', loop:'' },
-];
-
-/* Projects. img: a photo (path, link or placeholder id). Leave img empty for an open "your project here" frame.
-   pos: which part of the photo to keep when it's cropped, e.g. '30% 50%'. */
-const PROJECTS = [
-  { title:'Wise Hearts Connect', what:'Video series',
-    text:'Face reading lessons filmed for a Portland acupuncture and wellness practice.',
-    img:'1544005313-94ddf0286df2', href:'https://www.youtube.com/watch?v=hLowZaFzKBA', cta:'Watch the series' },
-  { title:'Revisual Media', what:'Real estate',
-    text:'Listing photos, drone and 3D virtual tours for agents and property managers.',
-    img:'https://revisualmedia.com/images/home/photography-card.jpg', href:'https://revisualmedia.com', cta:'See the work' },
-  { title:'Your project', what:'Open',
-    text:'This spot is saved for whatever you’re making next. Tell me about it below.',
-    img:'', href:'#contact', cta:'Start one' },
 ];
 
 const SEND_TO = 'contact@revisualmedia.com';
@@ -454,40 +410,6 @@ FILMS.forEach(f => {
   }
   filmsEl.append(el);
   filmIO && filmIO.observe(el);
-});
-
-/* ---------- projects ---------- */
-const projRow = $('#projRow');
-const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-PROJECTS.forEach((p, n) => {
-  const art = document.createElement('article');
-  art.className = 'pj reveal';
-  const external = /^https?:/.test(p.href);
-  art.innerHTML = `<a class="pj-link" href="${p.href}"${external ? ' target="_blank" rel="noopener"' : ''}>
-      <div class="pj-pic"></div>
-      <div class="pj-txt">
-        <p class="pj-meta"><b>${String(n + 1).padStart(2, '0')}</b><span></span></p>
-        <h3></h3><p class="pj-desc"></p>
-        <span class="pj-go"><span></span><i>${ARROW}</i></span>
-      </div>
-    </a>`;
-  const pic = art.querySelector('.pj-pic');
-  if (p.img) {
-    const im = picture(big, p.img, 1400, [700, 1100, 1600, 2200], '(max-width:820px) 100vw, 58vw', p.title);
-    if (p.pos) im.style.objectPosition = p.pos;
-    const tag = document.createElement('span');
-    tag.className = 'pj-tag';
-    tag.textContent = `${p.cta || 'View'} ${external ? '↗' : '↓'}`;
-    pic.append(im, tag);
-  } else {
-    pic.classList.add('empty');
-    pic.innerHTML = '<span><i aria-hidden="true">+</i>Your project here</span>';
-  }
-  art.querySelector('.pj-meta span').textContent = p.what;
-  art.querySelector('h3').textContent = p.title;
-  art.querySelector('.pj-desc').textContent = p.text;
-  art.querySelector('.pj-go > span').textContent = p.cta || 'View';
-  projRow.append(art);
 });
 
 /* ---------- reveal on scroll ---------- */
@@ -621,33 +543,12 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ---------- collaborate form: fill in the blanks, sends straight to the inbox (api/contact.js, via Resend) ---------- */
+/* ---------- collaborate form: sends straight to the inbox (api/contact.js, via Resend) ---------- */
 const form = $('#collabForm'), statusEl = $('#formStatus'), sentEl = $('#formSent');
 const sendB = form.querySelector('button[type=submit]'), sendLabel = sendB.querySelector('.btn-text');
 const openedAt = Date.now();
 const newId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/[^\w-]/g, '').slice(0, 64);
 let formId = newId();
-
-// a pen circle around each choice, drawn when it's ticked
-const CIRCLE = '<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M58 4C84 3 99 10 97 21C95 32 72 38 48 37C22 36 2 31 3 19C4 8 28 1 56 3C66 4 74 6 80 9"/></svg>';
-form.querySelectorAll('.circ .w').forEach(w => w.insertAdjacentHTML('beforeend', CIRCLE));
-
-// each blank grows with what's typed in it
-const measure = document.createElement('span');
-measure.className = 'measure';
-document.body.append(measure);
-const blanks = [...form.querySelectorAll('.blank')];
-function fit(el) {
-  const cs = getComputedStyle(el);
-  Object.assign(measure.style, { fontFamily: cs.fontFamily, fontSize: cs.fontSize, fontWeight: cs.fontWeight, letterSpacing: cs.letterSpacing, fontStyle: el.value ? 'normal' : 'italic' });
-  measure.textContent = el.value || el.placeholder;
-  el.style.width = Math.ceil(measure.getBoundingClientRect().width + 12) + 'px';
-}
-const fitAll = () => blanks.forEach(fit);
-blanks.forEach(el => el.addEventListener('input', () => fit(el)));
-fitAll();
-addEventListener('resize', fitAll);
-if (document.fonts) document.fonts.ready.then(fitAll);
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
@@ -662,22 +563,14 @@ form.addEventListener('submit', async e => {
   form.dataset.busy = '1';
   sendB.disabled = true; sendLabel.textContent = 'Sending…';
   statusEl.className = 'status'; statusEl.textContent = '';
-  let ok = false;
   try {
     const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.ok) {
-      ok = true;
-      sendLabel.textContent = 'Sent';
-      sendB.classList.add('flying');
-      setTimeout(() => {
-        sentEl.querySelector('[data-name]').textContent = data.name.split(' ')[0] || 'friend';
-        sentEl.querySelector('[data-email]').textContent = data.email;
-        form.hidden = true; sentEl.hidden = false;
-        form.reset(); fitAll(); formId = newId();
-        sendB.classList.remove('flying');
-        delete form.dataset.busy; sendB.disabled = false; sendLabel.textContent = 'Send it';
-      }, reduce.matches ? 0 : 750);
+      sentEl.querySelector('[data-name]').textContent = data.name.split(' ')[0] || 'friend';
+      sentEl.querySelector('[data-email]').textContent = data.email;
+      form.hidden = true; sentEl.hidden = false;
+      form.reset(); formId = newId();
       return;
     }
     statusEl.className = 'status err';
@@ -686,10 +579,11 @@ form.addEventListener('submit', async e => {
     statusEl.className = 'status err';
     statusEl.textContent = `Couldn’t reach the server. Please try again, or email ${SEND_TO}.`;
   } finally {
-    if (!ok) { delete form.dataset.busy; sendB.disabled = false; sendLabel.textContent = 'Send it'; }
+    delete form.dataset.busy;
+    sendB.disabled = false; sendLabel.textContent = 'Send message';
   }
 });
-$('#sendAnother').addEventListener('click', () => { sentEl.hidden = true; form.hidden = false; fitAll(); form.querySelector('.blank').focus(); });
+$('#sendAnother').addEventListener('click', () => { sentEl.hidden = true; form.hidden = false; $('#f-name').focus(); });
 
 $('#yr').textContent = new Date().getFullYear();
 </script>
