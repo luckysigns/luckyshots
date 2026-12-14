@@ -103,6 +103,8 @@
   @media (hover:hover){.tile .cue{display:none}}
   @media (hover:none){
     .tile{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+    .tile .label{transition:opacity .12s ease,transform .3s var(--ease)}
+    .tile::after{transition:opacity .12s ease}
     .tiles.scrolling .tile::after{opacity:.8}
     .tiles.scrolling .tile .label{opacity:1;transform:none}
     .tile.pressed .cue{opacity:1;transform:translate(-50%,-50%)}
@@ -425,8 +427,10 @@ addEventListener('scroll', () => {
   unpress();
   tilesEl.classList.add('scrolling');
   clearTimeout(scrollT);
-  scrollT = setTimeout(() => tilesEl.classList.remove('scrolling'), 900);
+  scrollT = setTimeout(endScroll, 120);   // gone as soon as the page stops moving
 }, { passive: true });
+function endScroll() { clearTimeout(scrollT); tilesEl.classList.remove('scrolling'); }
+addEventListener('scrollend', endScroll);
 tilesEl.addEventListener('touchstart', e => {
   const t = e.target.closest('.tile');
   if (!t || e.touches.length > 1) return;
